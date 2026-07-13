@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Operador de Empilhadeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body">
+  <main class="app-shell course-app">
+    <aside class="sidebar">
+      <a class="brand" href="aluno.html">
+        <span class="brand-mark">S</span>
+        <span><strong>SIESP</strong><small>CURSO</small></span>
+      </a>
+      <nav>
+        <a class="active" href="#aula">Aula</a>
+        <a href="#modulos">Modulos</a>
+        <a href="#material">PDF</a>
+        <a href="#prova">Prova</a>
+        <a href="#certificado">Certificado</a>
+      </nav>
+      <div class="login-preview">
+        <span>Conteudo na plataforma</span>
+        <strong>Sem download</strong>
+        <small>Login obrigatorio para assistir e consultar material.</small>
+      </div>
+    </aside>
+
+    <section class="app-main">
+      <div class="app-heading">
+        <div>
+          <p class="kicker">Curso profissionalizante | 40h</p>
+          <h1>Operador de Empilhadeira</h1>
+        </div>
+        <a class="btn-ghost" href="aluno.html">Voltar ao aluno</a>
+      </div>
+
+      <section class="course-studio" id="aula">
+        <article class="course-player">
+          <button class="play-round" type="button">▶</button>
+          <p class="kicker" id="lessonTag">Modulo 01</p>
+          <h2 id="lessonTitle">Introducao e responsabilidade do operador</h2>
+          <p id="lessonSummary">Assista a aula, revise o slide, consulte o PDF e responda a atividade.</p>
+        </article>
+        <aside class="lesson-side">
+          <article class="lesson-card">
+            <span>Progresso</span>
+            <strong>38%</strong>
+            <div class="progress-line"><span style="width:38%"></span></div>
+          </article>
+          <article class="lesson-card">
+            <span>Acesso</span>
+            <strong>Ativo</strong>
+            <p>Videoaulas, PDF e prova liberados para o aluno comprador.</p>
+          </article>
+        </aside>
+      </section>
+
+      <section class="course-content-grid">
+        <div class="panel" id="modulos">
+          <div class="panel-title">
+            <h2>Modulos do curso</h2>
+            <span>Clique em Abrir para ver aula, slide e atividade</span>
+          </div>
+          <div class="module-list" id="moduleList"></div>
+        </div>
+        <aside class="slides-viewer">
+          <h2>Slide do modulo</h2>
+          <img id="slideImage" src="../assets/empilhadeira/slides/slide-01.png" alt="Slide do modulo atual">
+          <article class="lesson-card">
+            <h3 id="slideTitle">Apostila online</h3>
+            <p id="slideText">Conteudo de leitura dentro da plataforma.</p>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel protected-pdf" id="material">
+        <div class="panel-title">
+          <h2>PDF do material</h2>
+          <span>Visualizacao interna da plataforma</span>
+        </div>
+        <iframe src="../assets/empilhadeira/docs/apostila-operador-empilhadeira.pdf#toolbar=0&navpanes=0&scrollbar=1" title="Apostila do curso"></iframe>
+      </section>
+
+      <section class="quiz-zone" id="prova">
+        <article class="quiz-card">
+          <p class="kicker">Prova online</p>
+          <h2>Questao 01</h2>
+          <p>Qual e a principal responsabilidade do operador de empilhadeira?</p>
+          <label><input type="radio" name="q1"> Operar com a maior velocidade possivel.</label>
+          <label><input type="radio" name="q1"> Movimentar cargas com seguranca, respeitando capacidade, ambiente e pessoas.</label>
+          <label><input type="radio" name="q1"> Usar os garfos para elevar pessoas quando necessario.</label>
+          <button type="button">Salvar resposta</button>
+        </article>
+        <article class="certificate-card" id="certificado">
+          <span>SIESP CURSOS</span>
+          <strong>Certificado + Carteirinha</strong>
+          <small>Libera apos conclusao das aulas e nota minima de 70%.</small>
+          <div class="document-actions">
+            <button type="button">Gerar certificado</button>
+            <button type="button">Gerar carteirinha</button>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="curso-empilhadeira.js"></script>
+</body>
+</html>

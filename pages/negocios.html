@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Gerenciar Negocios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body">
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">S</span>
+        <span><strong>SIESP</strong><small>NEGOCIOS</small></span>
+      </a>
+      <nav>
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#afiliados">Afiliados</a>
+        <a href="#vendas">Vendas</a>
+        <a href="#relatorios">Relatorios</a>
+      </nav>
+    </aside>
+
+    <section class="app-main">
+      <div class="app-heading">
+        <div>
+          <p class="kicker">CRM de cursos e afiliados</p>
+          <h1>Gerenciar meus negocios</h1>
+        </div>
+        <a class="btn-primary" href="../index.html#cursos">Ver pagina de vendas</a>
+      </div>
+
+      <section class="dashboard-grid">
+        <article class="metric"><span>Receita bruta</span><strong>R$ 18.740</strong><small>+18% este mes</small></article>
+        <article class="metric"><span>Vendas</span><strong>126</strong><small>34 pix | 72 cartao</small></article>
+        <article class="metric"><span>Afiliados</span><strong>34</strong><small>12 ativos hoje</small></article>
+        <article class="metric"><span>Conversao</span><strong>7,8%</strong><small>checkout</small></article>
+      </section>
+
+      <section class="business-layout">
+        <article class="panel sales-chart" id="vendas">
+          <div class="panel-title"><h2>Vendas dos ultimos dias</h2><span>Atualizado em tempo real</span></div>
+          <div class="bars">
+            <span style="height:42%"></span><span style="height:66%"></span><span style="height:52%"></span><span style="height:78%"></span><span style="height:64%"></span><span style="height:88%"></span><span style="height:72%"></span>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Funil</h2><span>Pagina ate compra</span></div>
+          <ul class="funnel-list">
+            <li><strong>4.820</strong><span>visitas</span></li>
+            <li><strong>912</strong><span>cliques em comprar</span></li>
+            <li><strong>126</strong><span>compras</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel" id="produtos">
+        <div class="panel-title"><h2>Produtos</h2><span>Venda direta e afiliados</span></div>
+        <div class="product-table">
+          <article><strong>Operador de Empilhadeira</strong><span>R$ 197,00</span><span>35% afiliado</span><button>Editar</button></article>
+          <article><strong>Maquinas Pesadas</strong><span>R$ 247,00</span><span>30% afiliado</span><button>Editar</button></article>
+          <article><strong>Day Trade</strong><span>R$ 297,00</span><span>40% afiliado</span><button>Editar</button></article>
+        </div>
+      </section>
+
+      <section class="panel" id="afiliados">
+        <div class="panel-title"><h2>Afiliados em destaque</h2><span>Comissao e desempenho</span></div>
+        <div class="affiliate-list">
+          <article><strong>Braga Treinamentos</strong><span>42 vendas</span><small>R$ 2.895 em comissao</small></article>
+          <article><strong>Logistica Pro</strong><span>31 vendas</span><small>R$ 2.136 em comissao</small></article>
+          <article><strong>Mercado Cursos</strong><span>18 vendas</span><small>R$ 1.240 em comissao</small></article>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

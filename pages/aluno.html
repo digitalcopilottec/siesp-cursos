@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Dashboard do Cliente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body student-portal-body">
+  <main class="app-shell student-dashboard">
+    <aside class="sidebar portal-sidebar">
+      <a class="brand logo-image-brand" href="../index.html">
+        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
+        <span><strong>SIESP</strong><small>ALUNO</small></span>
+      </a>
+      <div class="student-profile-mini">
+        <img src="../assets/student-profile-demo.png" alt="Foto de perfil da aluna Maria Souza">
+        <strong>Maria Souza</strong>
+        <span>aluno@siesp.com</span>
+      </div>
+      <nav>
+        <a class="active" href="#home">Dashboard</a>
+        <a href="#cursos">Seus Cursos</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#dados">Meus Dados</a>
+        <a href="#pagamentos">Pagamentos</a>
+        <a href="#documentos">Certificado</a>
+      </nav>
+    </aside>
+
+    <section class="app-main portal-main">
+      <div class="app-heading portal-heading" id="home">
+        <div>
+          <p class="kicker">Painel do cliente</p>
+          <h1>Bem-vinda ao seu Portal SIESP</h1>
+          <p>Continue seu curso, acompanhe pagamentos, atualize dados e emita documentos digitais quando concluir a formacao.</p>
+        </div>
+        <a class="neon-button" href="curso-empilhadeira.html">Continuar aula</a>
+      </div>
+
+      <section class="dashboard-grid">
+        <article class="metric"><span>Curso comprado</span><strong>1</strong><small>Operador de Empilhadeira</small></article>
+        <article class="metric"><span>Progresso</span><strong>38%</strong><small>videoaulas em andamento</small></article>
+        <article class="metric"><span>Prova final</span><strong>0%</strong><small>libera apos aulas</small></article>
+        <article class="metric"><span>Pagamento</span><strong>OK</strong><small>acesso ativo</small></article>
+      </section>
+
+      <section class="portal-dashboard-grid">
+        <article class="panel profile-card" id="perfil">
+          <img src="../assets/student-profile-demo.png" alt="Foto de perfil da aluna Maria Souza">
+          <div>
+            <p class="kicker">Perfil com foto</p>
+            <h2>Maria Souza</h2>
+            <p>Aluno demo | CPF 000.000.000-00 | Acesso ativo</p>
+          </div>
+        </article>
+
+        <article class="panel data-card" id="dados">
+          <div class="panel-title">
+            <h2>Meus Dados</h2>
+            <span>Cadastro do aluno</span>
+          </div>
+          <dl class="data-list">
+            <div><dt>Nome</dt><dd>Maria Souza</dd></div>
+            <div><dt>E-mail</dt><dd>aluno@siesp.com</dd></div>
+            <div><dt>Telefone</dt><dd>(11) 90000-0000</dd></div>
+            <div><dt>Cidade</dt><dd>Sao Paulo - SP</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="panel course-library portal-course-panel" id="cursos">
+        <div class="panel-title">
+          <h2>Seus Cursos</h2>
+          <span>Area do Aluno</span>
+        </div>
+        <article class="student-course portal-student-course">
+          <img src="../assets/course-empilhadeira-neon.png" alt="Curso Operador de Empilhadeira">
+          <div>
+            <p class="kicker">40h | Certificado + carteirinha</p>
+            <h3>Operador de Empilhadeira</h3>
+            <p>Assista as videoaulas, consulte a apostila online, faca a prova e gere seus documentos digitais ao final.</p>
+            <div class="progress-line"><span style="width:38%"></span></div>
+          </div>
+          <a class="neon-button" href="curso-empilhadeira.html">Abrir curso</a>
+        </article>
+      </section>
+
+      <section class="portal-dashboard-grid">
+        <article class="panel" id="pagamentos">
+          <div class="panel-title">
+            <h2>Pagamentos</h2>
+            <span>Historico</span>
+          </div>
+          <div class="payment-row">
+            <span>Operador de Empilhadeira</span>
+            <strong>R$ 197,00</strong>
+            <em>Aprovado</em>
+          </div>
+          <div class="payment-row">
+            <span>Certificado digital</span>
+            <strong>Incluso</strong>
+            <em>Disponivel ao concluir</em>
+          </div>
+        </article>
+
+        <article class="panel student-actions">
+          <div class="panel-title">
+            <h2>Area do Aluno</h2>
+            <span>Atalhos</span>
+          </div>
+          <a href="curso-empilhadeira.html#aula">Videoaulas</a>
+          <a href="curso-empilhadeira.html#material">Apostila online</a>
+          <a href="curso-empilhadeira.html#prova">Prova final</a>
+          <a href="curso-empilhadeira.html#certificado">Certificado e carteirinha</a>
+        </article>
+      </section>
+
+      <section class="credential-zone portal-documents" id="documentos">
+        <article class="certificate-card">
+          <span>SIESP CURSOS</span>
+          <strong>Certificado de Conclusao</strong>
+          <small>Libera apos assistir as videoaulas e atingir nota minima na prova.</small>
+          <button type="button">Gerar certificado</button>
+        </article>
+        <article class="wallet-card">
+          <span>Carteirinha Digital</span>
+          <strong>Maria Souza</strong>
+          <small>Curso: Operador de Empilhadeira | Status: Em andamento</small>
+          <button type="button">Gerar carteirinha</button>
+        </article>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

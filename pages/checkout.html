@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="site-body">
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">S</span>
+      <span><strong>SIESP</strong><small>CHECKOUT</small></span>
+    </a>
+    <nav class="main-nav"><a href="../index.html#cursos">Voltar</a><a href="aluno.html">Ja sou aluno</a></nav>
+  </header>
+
+  <main class="checkout-page">
+    <section class="checkout-card">
+      <div>
+        <p class="kicker">Compra segura</p>
+        <h1>Operador de Empilhadeira</h1>
+        <p>Ao finalizar a compra, o aluno recebe login e senha para acessar aulas, apostila online, prova, certificado e carteirinha digital.</p>
+        <div class="checkout-benefits">
+          <span>40h de formacao</span>
+          <span>Apostila online</span>
+          <span>Prova online</span>
+          <span>Certificado + carteirinha</span>
+        </div>
+      </div>
+      <form class="checkout-form">
+        <h2>Dados do aluno</h2>
+        <label>Nome completo<input type="text" value="Maria Souza"></label>
+        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
+        <label>CPF<input type="text" value="000.000.000-00"></label>
+        <label>Forma de pagamento<select><option>Pix</option><option>Cartao de credito</option><option>Boleto</option></select></label>
+        <div class="total-row"><span>Total</span><strong>R$ 197,00</strong></div>
+        <a class="btn-primary" href="portal.html?curso=empilhadeira&acao=cadastro">Finalizar e criar acesso</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

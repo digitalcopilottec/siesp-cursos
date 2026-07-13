@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Portal do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="site-body portal-body">
+  <main class="portal-page">
+    <section class="portal-hero-panel">
+      <a class="brand logo-image-brand" href="../index.html">
+        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
+        <span><strong>SIESP</strong><small>PORTAL</small></span>
+      </a>
+      <div>
+        <p class="kicker">Acesso do cliente</p>
+        <h1>Entre, cadastre-se e acesse seus cursos.</h1>
+        <p>Use o acesso demo para visualizar o painel do aluno com curso comprado, videoaulas, apostila online, prova, certificado e carteirinha digital.</p>
+      </div>
+      <div class="portal-course-preview">
+        <img src="../assets/course-empilhadeira-neon.png" alt="Curso selecionado">
+        <div>
+          <span>Curso selecionado</span>
+          <strong id="portalCourseName">Operador de Empilhadeira</strong>
+          <small>Cadastro obrigatorio antes de liberar o painel do aluno.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-card">
+      <div class="portal-tabs" role="tablist" aria-label="Entrada no portal">
+        <button class="active" type="button" data-portal-tab="login">Login</button>
+        <button type="button" data-portal-tab="cadastro">Novo cadastro</button>
+      </div>
+
+      <form class="portal-form active" data-portal-panel="login">
+        <h2>Entrar no Portal</h2>
+        <p>Acesso demo liberado para teste visual do painel.</p>
+        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
+        <label>Senha<input type="password" value="123456"></label>
+        <a class="neon-button" href="aluno.html">Entrar no dashboard</a>
+        <button class="dark-button" type="button" data-fill-demo>Usar dados demo</button>
+      </form>
+
+      <form class="portal-form" data-portal-panel="cadastro">
+        <h2>Criar novo cadastro</h2>
+        <p>Ao cadastrar, o aluno sera direcionado ao painel para acompanhar a compra e estudar.</p>
+        <label>Nome completo<input type="text" value="Maria Souza"></label>
+        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
+        <label>CPF<input type="text" value="000.000.000-00"></label>
+        <label>Senha<input type="password" value="123456"></label>
+        <a class="neon-button" href="aluno.html">Cadastrar e acessar</a>
+      </form>
+    </section>
+  </main>
+
+  <script src="portal.js"></script>
+</body>
+</html>
