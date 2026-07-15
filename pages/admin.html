@@ -45,6 +45,10 @@
           </div>
         </div>
         <section class="dashboard-grid" data-overview-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Receita por mes</h2><span>vendas aprovadas</span></div>
+          <div class="chart-scroll" data-overview-revenue></div>
+        </article>
         <section class="admin-two-col">
           <article class="panel">
             <div class="panel-title"><h2>Ultimas vendas</h2><span>tempo real</span></div>
@@ -83,16 +87,24 @@
           </div>
         </div>
         <section class="dashboard-grid" data-fin-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Receita por mes</h2><span>evolucao</span></div>
+          <div class="chart-scroll" data-fin-revenue></div>
+        </article>
         <section class="admin-two-col">
           <article class="panel">
-            <div class="panel-title"><h2>Faturamento por curso</h2><span>aprovado</span></div>
-            <div data-fin-by-course></div>
+            <div class="panel-title"><h2>Receita por status</h2><span>distribuicao</span></div>
+            <div data-fin-donut-status></div>
           </article>
           <article class="panel">
-            <div class="panel-title"><h2>Fluxo por status</h2><span>consolidado</span></div>
-            <div data-fin-by-status></div>
+            <div class="panel-title"><h2>Vendas por pagamento</h2><span>metodo</span></div>
+            <div data-fin-donut-method></div>
           </article>
         </section>
+        <article class="panel">
+          <div class="panel-title"><h2>Faturamento por curso</h2><span>aprovado</span></div>
+          <div data-fin-by-course></div>
+        </article>
       </div>
 
       <!-- SUPORTE -->
@@ -158,7 +170,10 @@
     </section>
   </main>
 
+  <script src="config.js"></script>
   <script src="painel.js"></script>
+  <script src="store.js"></script>
+  <script src="charts.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

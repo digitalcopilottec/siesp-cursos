@@ -51,12 +51,26 @@
     }
     if (!read(KEYS.sales)) {
       write(KEYS.sales, [
-        { id: uid('s'), aluno: 'Maria Souza', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Pix', date: '2026-07-12' },
-        { id: uid('s'), aluno: 'Joao Pereira', courseId: 'seguranca-nr35', value: 179, status: 'Aprovado', method: 'Cartao', date: '2026-07-11' },
-        { id: uid('s'), aluno: 'Ana Ribeiro', courseId: 'maquinas', value: 289, status: 'Pendente', method: 'Boleto', date: '2026-07-10' },
-        { id: uid('s'), aluno: 'Carlos Nunes', courseId: 'day-trade', value: 349, status: 'Aprovado', method: 'Cartao', date: '2026-07-09' },
-        { id: uid('s'), aluno: 'Beatriz Alves', courseId: 'eletricista', value: 259, status: 'Aprovado', method: 'Pix', date: '2026-07-08' },
-        { id: uid('s'), aluno: 'Rafael Dias', courseId: 'soldador', value: 229, status: 'Estornado', method: 'Cartao', date: '2026-07-06' }
+        // Maio
+        { id: uid('s'), aluno: 'Lucas Martins', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Pix', date: '2026-05-04' },
+        { id: uid('s'), aluno: 'Fernanda Rocha', courseId: 'seguranca-nr35', value: 179, status: 'Aprovado', method: 'Cartao', date: '2026-05-12' },
+        { id: uid('s'), aluno: 'Diego Santos', courseId: 'maquinas', value: 289, status: 'Aprovado', method: 'Boleto', date: '2026-05-19' },
+        { id: uid('s'), aluno: 'Patricia Lima', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Pix', date: '2026-05-27' },
+        { id: uid('s'), aluno: 'Marcos Vidal', courseId: 'eletricista', value: 259, status: 'Estornado', method: 'Cartao', date: '2026-05-29' },
+        // Junho
+        { id: uid('s'), aluno: 'Juliana Prado', courseId: 'day-trade', value: 349, status: 'Aprovado', method: 'Cartao', date: '2026-06-03' },
+        { id: uid('s'), aluno: 'Renato Gomes', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Pix', date: '2026-06-08' },
+        { id: uid('s'), aluno: 'Camila Freitas', courseId: 'soldador', value: 229, status: 'Aprovado', method: 'Boleto', date: '2026-06-15' },
+        { id: uid('s'), aluno: 'Bruno Teixeira', courseId: 'seguranca-nr35', value: 179, status: 'Aprovado', method: 'Pix', date: '2026-06-21' },
+        { id: uid('s'), aluno: 'Sabrina Costa', courseId: 'maquinas', value: 289, status: 'Pendente', method: 'Boleto', date: '2026-06-26' },
+        { id: uid('s'), aluno: 'Andre Luiz', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Cartao', date: '2026-06-30' },
+        // Julho
+        { id: uid('s'), aluno: 'Maria Souza', courseId: 'empilhadeira', value: 197, status: 'Aprovado', method: 'Pix', date: '2026-07-02' },
+        { id: uid('s'), aluno: 'Joao Pereira', courseId: 'seguranca-nr35', value: 179, status: 'Aprovado', method: 'Cartao', date: '2026-07-05' },
+        { id: uid('s'), aluno: 'Ana Ribeiro', courseId: 'maquinas', value: 289, status: 'Pendente', method: 'Boleto', date: '2026-07-09' },
+        { id: uid('s'), aluno: 'Carlos Nunes', courseId: 'day-trade', value: 349, status: 'Aprovado', method: 'Cartao', date: '2026-07-11' },
+        { id: uid('s'), aluno: 'Beatriz Alves', courseId: 'eletricista', value: 259, status: 'Aprovado', method: 'Pix', date: '2026-07-12' },
+        { id: uid('s'), aluno: 'Rafael Dias', courseId: 'soldador', value: 229, status: 'Estornado', method: 'Cartao', date: '2026-07-13' }
       ]);
     }
     if (!read(KEYS.tickets)) {
@@ -75,14 +89,9 @@
   }
 
   // ---- Auth ----
-  function login(email, password, role) {
-    const users = read(KEYS.users, []);
-    const user = users.find(function (u) {
-      return u.email.toLowerCase() === String(email).toLowerCase() &&
-        u.password === password && u.role === role && u.active !== false;
-    });
-    if (!user) return null;
-    const session = { id: user.id, name: user.name, email: user.email, role: user.role, courseId: user.courseId };
+  // A validacao de credenciais fica no store (local ou Supabase).
+  // Aqui apenas guardamos a sessao ativa no navegador.
+  function setSession(session) {
     write(KEYS.auth, session);
     return session;
   }
@@ -128,6 +137,19 @@
     return new Date().toISOString().slice(0, 10);
   }
 
+  const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  function monthLabel(dateStr) {
+    const m = parseInt(String(dateStr).slice(5, 7), 10);
+    return MONTHS[(m - 1 + 12) % 12] || dateStr;
+  }
+  function monthKey(dateStr) {
+    return String(dateStr).slice(0, 7);
+  }
+  function shortMoney(v) {
+    if (v >= 1000) return 'R$ ' + (v / 1000).toFixed(1).replace('.', ',') + 'k';
+    return 'R$ ' + Math.round(v);
+  }
+
   function toast(message) {
     let el = document.querySelector('.painel-toast');
     if (!el) {
@@ -151,7 +173,7 @@
     write: write,
     uid: uid,
     seed: seed,
-    login: login,
+    setSession: setSession,
     logout: logout,
     guard: guard,
     currentUser: currentUser,
@@ -159,6 +181,9 @@
     brl: brl,
     formatSize: formatSize,
     today: today,
+    monthLabel: monthLabel,
+    monthKey: monthKey,
+    shortMoney: shortMoney,
     toast: toast,
     sessionBlobs: sessionBlobs
   };

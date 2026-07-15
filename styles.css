@@ -2394,3 +2394,60 @@ mark {
   .admin-type-picker { grid-template-columns: 1fr; }
   .admin-material-row { flex-wrap: wrap; }
 }
+
+/* ============================================================
+   GRAFICOS (SVG) + MATERIAIS NO CURSO
+   ============================================================ */
+.chart-scroll { overflow-x: auto; }
+.chart-svg { display: block; width: 100%; height: auto; }
+.chart-bars { min-width: 420px; }
+.chart-bar-val { fill: var(--ink); font-size: 11px; font-weight: 800; }
+.chart-axis { fill: var(--muted); font-size: 11px; font-weight: 700; }
+
+.chart-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.chart-donut-wrap .chart-svg { width: 160px; flex: none; }
+.chart-center-val { fill: var(--ink); font-size: 20px; font-weight: 900; }
+.chart-center-sub { fill: var(--muted); font-size: 11px; font-weight: 700; }
+.chart-legend { display: grid; gap: 8px; }
+.chart-legend span {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--ink); font-weight: 700; font-size: .88rem;
+}
+.chart-legend i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.chart-legend strong { margin-left: auto; color: var(--ink); }
+
+/* Materiais publicados na pagina do curso */
+.course-material-list { display: grid; gap: 12px; }
+.course-material-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(18, 31, 40, .55), rgba(8, 14, 18, .55));
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius);
+}
+.course-material-info { flex: 1; min-width: 180px; }
+.course-material-info h3 { margin: 0; color: #fff; font-size: 1rem; }
+.course-material-info p { margin: 2px 0 0; color: rgba(255, 255, 255, .6); font-size: .82rem; }
+.course-material-media {
+  width: 260px; max-width: 100%;
+  border-radius: var(--radius);
+  background: #000;
+}
+.course-material-open { min-height: 40px; }
+.course-material-lock {
+  padding: 8px 14px;
+  color: rgba(255, 255, 255, .7);
+  font-weight: 700;
+  font-size: .82rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+}

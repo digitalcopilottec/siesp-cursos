@@ -112,3 +112,36 @@ moduleList.addEventListener('click', (event) => {
   openModule(index);
   button.closest('article').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
+
+// ----- Materiais publicados pelo professor (via painel) -----
+(async function loadPublishedMaterials() {
+  const S = window.SIESP;
+  if (!S || !S.storeReady) return;
+  const section = document.querySelector('[data-course-materials]');
+  const list = document.querySelector('[data-course-materials-list]');
+  if (!section || !list) return;
+
+  const TYPE_LABEL = { video: 'Videoaula', pdf: 'PDF', apostila: 'Apostila' };
+  await S.storeReady;
+  const all = await S.store.listMaterials();
+  const items = all.filter((m) => m.courseId === 'empilhadeira');
+  if (!items.length) return;
+
+  section.hidden = false;
+  list.innerHTML = '<div class="course-material-list">' + items.slice().reverse().map((m) => {
+    const url = S.store.materialUrl(m);
+    let media = '';
+    if (url && m.type === 'video') {
+      media = '<video class="course-material-media" src="' + url + '" controls preload="metadata"></video>';
+    } else if (url) {
+      media = '<a class="neon-button course-material-open" href="' + url + '" target="_blank" rel="noopener">Abrir ' + (TYPE_LABEL[m.type] || 'material') + '</a>';
+    } else {
+      media = '<span class="course-material-lock">Disponivel na plataforma</span>';
+    }
+    return '<article class="course-material-item">' +
+      '<span class="tag tag--type tag--' + m.type + '">' + (TYPE_LABEL[m.type] || m.type) + '</span>' +
+      '<div class="course-material-info"><h3>' + m.title + '</h3><p>' + (m.fileName || '') + (m.sizeLabel ? ' &middot; ' + m.sizeLabel : '') + ' &middot; ' + m.date + '</p></div>' +
+      media +
+      '</article>';
+  }).join('') + '</div>';
+})();

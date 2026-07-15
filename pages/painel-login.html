@@ -57,7 +57,9 @@
     </section>
   </main>
 
+  <script src="config.js"></script>
   <script src="painel.js"></script>
+  <script src="store.js"></script>
   <script>
     (function () {
       function setTab(role) {
@@ -77,19 +79,31 @@
       if (requested === 'professor' || requested === 'admin') setTab(requested);
 
       document.querySelectorAll('[data-role-panel]').forEach(function (form) {
-        form.addEventListener('submit', function (ev) {
+        form.addEventListener('submit', async function (ev) {
           ev.preventDefault();
           var role = form.dataset.rolePanel;
           var email = form.querySelector('[name="email"]').value.trim();
           var password = form.querySelector('[name="password"]').value;
           var errorEl = form.querySelector('[data-error]');
-          var session = window.SIESP.login(email, password, role);
-          if (!session) {
-            errorEl.textContent = 'E-mail ou senha invalidos para este tipo de acesso.';
+          var btn = form.querySelector('button[type="submit"]');
+          errorEl.hidden = true;
+          btn.disabled = true;
+          try {
+            await window.SIESP.storeReady;
+            var session = await window.SIESP.store.login(email, password, role);
+            if (!session) {
+              errorEl.textContent = 'E-mail ou senha invalidos para este tipo de acesso.';
+              errorEl.hidden = false;
+              btn.disabled = false;
+              return;
+            }
+            window.SIESP.setSession(session);
+            window.location.href = role === 'admin' ? 'admin.html' : 'professor.html';
+          } catch (e) {
+            errorEl.textContent = 'Erro ao conectar. Tente novamente.';
             errorEl.hidden = false;
-            return;
+            btn.disabled = false;
           }
-          window.location.href = role === 'admin' ? 'admin.html' : 'professor.html';
         });
       });
     })();

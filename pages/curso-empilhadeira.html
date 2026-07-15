@@ -19,6 +19,7 @@
       <nav>
         <a class="active" href="#aula">Aula</a>
         <a href="#modulos">Modulos</a>
+        <a href="#novos-materiais">Materiais</a>
         <a href="#material">PDF</a>
         <a href="#prova">Prova</a>
         <a href="#certificado">Certificado</a>
@@ -78,6 +79,14 @@
         </aside>
       </section>
 
+      <section class="panel course-materials" id="novos-materiais" data-course-materials hidden>
+        <div class="panel-title">
+          <h2>Materiais do professor</h2>
+          <span>Aulas e documentos publicados</span>
+        </div>
+        <div data-course-materials-list></div>
+      </section>
+
       <section class="panel protected-pdf" id="material">
         <div class="panel-title">
           <h2>PDF do material</h2>
@@ -109,6 +118,9 @@
     </section>
   </main>
 
+  <script src="config.js"></script>
+  <script src="painel.js"></script>
+  <script src="store.js"></script>
   <script src="curso-empilhadeira.js"></script>
 </body>
 </html>
