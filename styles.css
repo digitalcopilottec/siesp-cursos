@@ -2143,3 +2143,254 @@ mark {
     width: 100%;
   }
 }
+
+/* ============================================================
+   PAINEL ADMIN / PROFESSOR
+   ============================================================ */
+.painel-login-hint {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(157, 255, 53, .18);
+  border-radius: var(--radius);
+}
+.painel-login-hint ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.painel-login-hint li { color: rgba(255, 255, 255, .8); }
+.painel-login-hint strong { color: var(--green); }
+.painel-login-hint small { color: var(--muted); }
+.painel-login-error {
+  margin: 0;
+  padding: 10px 12px;
+  color: #ffd7d7;
+  font-weight: 700;
+  background: rgba(255, 70, 70, .12);
+  border: 1px solid rgba(255, 70, 70, .3);
+  border-radius: var(--radius);
+}
+
+.admin-body { background: #eef4f7; }
+.admin-sidebar { gap: 18px; }
+.admin-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius);
+}
+.admin-user-mini strong { display: block; color: #fff; font-size: .95rem; }
+.admin-user-mini span { color: rgba(255, 255, 255, .6); font-size: .8rem; }
+.admin-avatar {
+  width: 42px; height: 42px;
+  flex: none;
+  display: grid; place-items: center;
+  color: #051009;
+  font-weight: 900;
+  background: linear-gradient(135deg, #dbff85, var(--green));
+  border-radius: 12px;
+}
+.admin-avatar--cyan { background: linear-gradient(135deg, #a8f4ff, var(--cyan)); }
+.admin-logout { margin-top: 6px; }
+
+.admin-main { padding: 28px clamp(18px, 3vw, 40px); }
+.admin-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.admin-two-col--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+
+/* Tabelas */
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.admin-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  border-bottom: 2px solid #e3ecef;
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eef3f5;
+  color: var(--ink);
+  vertical-align: middle;
+}
+.admin-table tbody tr:hover { background: #f6fafb; }
+.admin-empty { color: var(--muted); text-align: center; padding: 20px; }
+.admin-muted { color: var(--muted); }
+
+/* Tags / badges */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: .74rem;
+  font-weight: 800;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tag--ok { color: #14663a; background: #d6f8e4; }
+.tag--warn { color: #7a5200; background: #ffefc7; }
+.tag--bad { color: #8a1f1f; background: #ffd9d9; }
+.tag--muted { color: #4a5a66; background: #e5edf1; }
+.tag--type { color: #051009; }
+.tag--video { background: #d9f7ff; color: #0a5566; }
+.tag--pdf { background: #ffe6d6; color: #8a4318; }
+.tag--apostila { background: #e7dcff; color: #4a2c8a; }
+
+/* Mini listas */
+.admin-mini-list { display: grid; gap: 10px; }
+.admin-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: #f7fafb;
+  border: 1px solid #e8eff2;
+  border-radius: var(--radius);
+}
+.admin-mini-row strong { display: block; color: var(--ink); font-size: .92rem; }
+.admin-mini-row span { color: var(--muted); font-size: .82rem; }
+.admin-mini-right { display: flex; align-items: center; gap: 10px; }
+.admin-mini-btn {
+  padding: 6px 14px;
+  font-size: .82rem;
+  font-weight: 800;
+  color: #051009;
+  background: linear-gradient(135deg, #dbff85, var(--green));
+  border: none;
+  border-radius: 999px;
+}
+.admin-mini-btn:disabled { opacity: .5; cursor: default; }
+.admin-mini-btn--bad { color: #8a1f1f; background: #ffd9d9; }
+
+/* Barras (financeiro) */
+.admin-bars { display: grid; gap: 14px; }
+.admin-bar-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.admin-bar-top span { color: var(--ink); font-weight: 700; font-size: .88rem; }
+.admin-bar-top strong { color: var(--ink); }
+.admin-bar-track { height: 10px; background: #e6eef1; border-radius: 999px; overflow: hidden; }
+.admin-bar-track span {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, var(--green-2), var(--green));
+  border-radius: 999px;
+}
+
+/* Formularios do painel */
+.admin-form { display: grid; gap: 14px; }
+.admin-form label { display: grid; gap: 6px; font-weight: 700; color: var(--ink); font-size: .9rem; }
+.admin-form input,
+.admin-form select {
+  min-height: 46px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d3e0e6;
+  border-radius: var(--radius);
+}
+.admin-form input:focus,
+.admin-form select:focus { outline: 2px solid rgba(54, 230, 95, .5); border-color: var(--green-2); }
+.admin-note { color: var(--muted); font-size: .8rem; margin: 0; }
+.admin-steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink); }
+.admin-steps strong { color: var(--ink); }
+
+/* Seletor de tipo */
+.admin-type-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.admin-type {
+  display: grid; gap: 2px;
+  padding: 12px;
+  text-align: center;
+  background: #f6fafb;
+  border: 2px solid #e3ecef;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.admin-type input { display: none; }
+.admin-type span { font-weight: 800; color: var(--ink); }
+.admin-type small { color: var(--muted); font-size: .74rem; }
+.admin-type.active { border-color: var(--green-2); background: #eafff0; }
+
+/* Dropzone */
+.admin-dropzone {
+  display: grid;
+  gap: 4px;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+  background: #f6fafb;
+  border: 2px dashed #c3d3da;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.admin-dropzone strong { color: var(--ink); }
+.admin-dropzone small { color: var(--muted); }
+.admin-dropzone.drag,
+.admin-dropzone:hover { border-color: var(--green-2); background: #eafff0; }
+.admin-dropzone.has-file { border-style: solid; border-color: var(--green-2); background: #eafff0; }
+
+/* Preview */
+.admin-preview { display: grid; gap: 8px; }
+.admin-preview-label { color: var(--muted); font-weight: 800; font-size: .78rem; text-transform: uppercase; }
+.admin-preview video,
+.admin-preview embed {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius);
+  background: #000;
+  border: 1px solid #d3e0e6;
+}
+.admin-preview-file { padding: 20px; text-align: center; color: var(--muted); background: #f0f5f7; border-radius: var(--radius); }
+
+/* Lista de materiais */
+.admin-material-list { display: grid; gap: 10px; }
+.admin-material-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: #f7fafb;
+  border: 1px solid #e8eff2;
+  border-radius: var(--radius);
+}
+.admin-material-main { flex: 1; min-width: 0; }
+.admin-material-main strong { display: block; color: var(--ink); }
+.admin-material-main span { color: var(--muted); font-size: .82rem; }
+.admin-material-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.admin-material-meta span { color: var(--muted); font-size: .8rem; }
+
+/* Toast */
+.painel-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(20px);
+  padding: 12px 22px;
+  color: #051009;
+  font-weight: 800;
+  background: linear-gradient(135deg, #dbff85, var(--green));
+  border-radius: 999px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 90;
+}
+.painel-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { position: static; height: auto; }
+  .admin-two-col,
+  .admin-two-col--wide { grid-template-columns: 1fr; }
+  .admin-type-picker { grid-template-columns: 1fr; }
+  .admin-material-row { flex-wrap: wrap; }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Painel do Administrador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body admin-body">
+  <main class="app-shell admin-shell">
+    <aside class="sidebar admin-sidebar">
+      <a class="brand logo-image-brand" href="../index.html">
+        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
+        <span><strong>SIESP</strong><small>ADMIN</small></span>
+      </a>
+      <div class="admin-user-mini">
+        <span class="admin-avatar" data-user-initials>AM</span>
+        <div>
+          <strong data-user-name>Administrador</strong>
+          <span data-user-email>admin@siesp.com</span>
+        </div>
+      </div>
+      <nav data-admin-nav>
+        <a class="active" href="#" data-section="overview">Visao geral</a>
+        <a href="#" data-section="vendas">Vendas</a>
+        <a href="#" data-section="financeiro">Financeiro</a>
+        <a href="#" data-section="suporte">Suporte</a>
+        <a href="#" data-section="usuarios">Usuarios &amp; Professores</a>
+        <a href="#" data-section="materiais">Cursos &amp; Materiais</a>
+      </nav>
+      <button class="dark-button admin-logout" type="button" data-logout>Sair</button>
+    </aside>
+
+    <section class="app-main admin-main">
+      <!-- VISAO GERAL -->
+      <div data-panel="overview">
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Painel administrativo</p>
+            <h1>Visao geral</h1>
+            <p>Resumo de vendas, receita, alunos e suporte da plataforma SIESP.</p>
+          </div>
+        </div>
+        <section class="dashboard-grid" data-overview-metrics></section>
+        <section class="admin-two-col">
+          <article class="panel">
+            <div class="panel-title"><h2>Ultimas vendas</h2><span>tempo real</span></div>
+            <div data-overview-sales></div>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><h2>Suporte</h2><span>tickets abertos</span></div>
+            <div data-overview-tickets></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- VENDAS -->
+      <div data-panel="vendas" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Comercial</p>
+            <h1>Vendas</h1>
+            <p>Todas as transacoes de cursos com aluno, valor, forma de pagamento e status.</p>
+          </div>
+        </div>
+        <section class="dashboard-grid" data-vendas-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Transacoes</h2><span data-vendas-count></span></div>
+          <div class="admin-table-wrap"><table class="admin-table" data-vendas-table></table></div>
+        </article>
+      </div>
+
+      <!-- FINANCEIRO -->
+      <div data-panel="financeiro" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Controle financeiro</p>
+            <h1>Financeiro</h1>
+            <p>Receita aprovada, pendencias, estornos e faturamento por curso.</p>
+          </div>
+        </div>
+        <section class="dashboard-grid" data-fin-metrics></section>
+        <section class="admin-two-col">
+          <article class="panel">
+            <div class="panel-title"><h2>Faturamento por curso</h2><span>aprovado</span></div>
+            <div data-fin-by-course></div>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><h2>Fluxo por status</h2><span>consolidado</span></div>
+            <div data-fin-by-status></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- SUPORTE -->
+      <div data-panel="suporte" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Atendimento</p>
+            <h1>Suporte</h1>
+            <p>Chamados dos alunos. Atualize o status conforme o atendimento avanca.</p>
+          </div>
+        </div>
+        <section class="dashboard-grid" data-suporte-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Chamados</h2><span data-suporte-count></span></div>
+          <div class="admin-table-wrap"><table class="admin-table" data-suporte-table></table></div>
+        </article>
+      </div>
+
+      <!-- USUARIOS -->
+      <div data-panel="usuarios" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Cadastros</p>
+            <h1>Usuarios &amp; Professores</h1>
+            <p>Crie logins de professor e defina o curso que cada um pode gerenciar.</p>
+          </div>
+        </div>
+        <section class="admin-two-col admin-two-col--wide">
+          <article class="panel">
+            <div class="panel-title"><h2>Novo login de professor</h2><span>acesso ao espaco proprio</span></div>
+            <form class="admin-form" data-new-prof-form>
+              <label>Nome completo<input type="text" name="name" placeholder="Prof. Fulano de Tal" required></label>
+              <label>E-mail de acesso<input type="email" name="email" placeholder="professor@siesp.com" required></label>
+              <label>Senha<input type="text" name="password" placeholder="senha inicial" required></label>
+              <label>Curso responsavel
+                <select name="courseId" data-course-select required></select>
+              </label>
+              <button class="neon-button" type="submit">Criar acesso do professor</button>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><h2>Usuarios cadastrados</h2><span data-users-count></span></div>
+            <div class="admin-table-wrap"><table class="admin-table" data-users-table></table></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- MATERIAIS -->
+      <div data-panel="materiais" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Conteudo</p>
+            <h1>Cursos &amp; Materiais</h1>
+            <p>Todo o material publicado pelos professores: videoaulas, PDFs e apostilas.</p>
+          </div>
+        </div>
+        <section class="dashboard-grid" data-mat-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Materiais publicados</h2><span data-mat-count></span></div>
+          <div data-mat-list></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="painel.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

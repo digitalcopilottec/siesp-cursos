@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Acesso Administrativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="site-body portal-body">
+  <main class="portal-page">
+    <section class="portal-hero-panel">
+      <a class="brand logo-image-brand" href="../index.html">
+        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
+        <span><strong>SIESP</strong><small>GESTAO</small></span>
+      </a>
+      <div>
+        <p class="kicker">Area restrita</p>
+        <h1>Painel de Administracao e Professores.</h1>
+        <p>Administradores acessam vendas, controle financeiro, suporte e gestao de usuarios. Professores acessam o espaco proprio para publicar videoaulas, PDFs e apostilas.</p>
+      </div>
+      <div class="painel-login-hint">
+        <p class="kicker">Acessos demo</p>
+        <ul>
+          <li><strong>Admin:</strong> admin@siesp.com &middot; admin123</li>
+          <li><strong>Professor:</strong> professor@siesp.com &middot; prof123</li>
+        </ul>
+        <small>Novos logins de professor sao criados dentro do painel do administrador.</small>
+      </div>
+    </section>
+
+    <section class="portal-card">
+      <div class="portal-tabs" role="tablist" aria-label="Tipo de acesso">
+        <button class="active" type="button" data-role-tab="admin">Administrador</button>
+        <button type="button" data-role-tab="professor">Professor</button>
+      </div>
+
+      <form class="portal-form active" data-role-panel="admin" novalidate>
+        <h2>Acesso do Administrador</h2>
+        <p>Controle total de vendas, financeiro, suporte e cadastros.</p>
+        <label>E-mail<input type="email" name="email" value="admin@siesp.com" autocomplete="username"></label>
+        <label>Senha<input type="password" name="password" value="admin123" autocomplete="current-password"></label>
+        <p class="painel-login-error" data-error hidden></p>
+        <button class="neon-button" type="submit">Entrar no painel admin</button>
+      </form>
+
+      <form class="portal-form" data-role-panel="professor" novalidate>
+        <h2>Acesso do Professor</h2>
+        <p>Publique novos materiais nos seus cursos: videos, PDFs e apostilas.</p>
+        <label>E-mail<input type="email" name="email" value="professor@siesp.com" autocomplete="username"></label>
+        <label>Senha<input type="password" name="password" value="prof123" autocomplete="current-password"></label>
+        <p class="painel-login-error" data-error hidden></p>
+        <button class="neon-button" type="submit">Entrar no espaco do professor</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="painel.js"></script>
+  <script>
+    (function () {
+      function setTab(role) {
+        document.querySelectorAll('[data-role-tab]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.roleTab === role);
+        });
+        document.querySelectorAll('[data-role-panel]').forEach(function (p) {
+          p.classList.toggle('active', p.dataset.rolePanel === role);
+        });
+      }
+
+      document.querySelectorAll('[data-role-tab]').forEach(function (b) {
+        b.addEventListener('click', function () { setTab(b.dataset.roleTab); });
+      });
+
+      var requested = new URLSearchParams(location.search).get('acesso');
+      if (requested === 'professor' || requested === 'admin') setTab(requested);
+
+      document.querySelectorAll('[data-role-panel]').forEach(function (form) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var role = form.dataset.rolePanel;
+          var email = form.querySelector('[name="email"]').value.trim();
+          var password = form.querySelector('[name="password"]').value;
+          var errorEl = form.querySelector('[data-error]');
+          var session = window.SIESP.login(email, password, role);
+          if (!session) {
+            errorEl.textContent = 'E-mail ou senha invalidos para este tipo de acesso.';
+            errorEl.hidden = false;
+            return;
+          }
+          window.location.href = role === 'admin' ? 'admin.html' : 'professor.html';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

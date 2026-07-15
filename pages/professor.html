@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIESP | Espaco do Professor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body admin-body">
+  <main class="app-shell admin-shell">
+    <aside class="sidebar admin-sidebar">
+      <a class="brand logo-image-brand" href="../index.html">
+        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
+        <span><strong>SIESP</strong><small>PROFESSOR</small></span>
+      </a>
+      <div class="admin-user-mini">
+        <span class="admin-avatar admin-avatar--cyan" data-user-initials>PR</span>
+        <div>
+          <strong data-user-name>Professor</strong>
+          <span data-user-email>professor@siesp.com</span>
+        </div>
+      </div>
+      <nav data-admin-nav>
+        <a class="active" href="#" data-section="overview">Meu espaco</a>
+        <a href="#" data-section="enviar">Enviar material</a>
+        <a href="#" data-section="materiais">Meus materiais</a>
+      </nav>
+      <button class="dark-button admin-logout" type="button" data-logout>Sair</button>
+    </aside>
+
+    <section class="app-main admin-main">
+      <!-- MEU ESPACO -->
+      <div data-panel="overview">
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Espaco do professor</p>
+            <h1 data-welcome>Bem-vindo</h1>
+            <p>Publique videoaulas, PDFs e apostilas no seu curso. Os alunos passam a ver o conteudo na area de estudo.</p>
+          </div>
+          <button class="neon-button" type="button" data-goto="enviar">Enviar novo material</button>
+        </div>
+        <section class="dashboard-grid" data-prof-metrics></section>
+        <article class="panel">
+          <div class="panel-title"><h2>Seus cursos</h2><span>responsavel</span></div>
+          <div data-prof-courses></div>
+        </article>
+      </div>
+
+      <!-- ENVIAR MATERIAL -->
+      <div data-panel="enviar" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Novo conteudo</p>
+            <h1>Enviar material</h1>
+            <p>Escolha o tipo, selecione o arquivo e publique. Videos, PDFs e apostilas sao aceitos.</p>
+          </div>
+        </div>
+        <section class="admin-two-col admin-two-col--wide">
+          <article class="panel">
+            <form class="admin-form" data-upload-form>
+              <div class="admin-type-picker" data-type-picker>
+                <label class="admin-type active"><input type="radio" name="type" value="video" checked><span>Videoaula</span><small>.mp4, .webm, .mov</small></label>
+                <label class="admin-type"><input type="radio" name="type" value="pdf"><span>PDF</span><small>slides, material</small></label>
+                <label class="admin-type"><input type="radio" name="type" value="apostila"><span>Apostila</span><small>.pdf</small></label>
+              </div>
+              <label>Curso
+                <select name="courseId" data-course-select required></select>
+              </label>
+              <label>Titulo do material<input type="text" name="title" placeholder="Ex.: Aula 3 - Operacao segura" required></label>
+              <label class="admin-dropzone" data-dropzone>
+                <input type="file" name="file" hidden>
+                <strong data-dz-title>Selecionar arquivo</strong>
+                <small data-dz-sub>Clique para escolher video, PDF ou apostila</small>
+              </label>
+              <div class="admin-preview" data-preview hidden></div>
+              <button class="neon-button" type="submit">Publicar material</button>
+              <p class="admin-note">Demo: o registro do material fica salvo neste navegador e o arquivo pode ser pre-visualizado nesta sessao. Em producao, o upload vai para o servidor.</p>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><h2>Como funciona</h2><span>publicacao</span></div>
+            <ol class="admin-steps">
+              <li><strong>Escolha o tipo</strong> — videoaula, PDF ou apostila.</li>
+              <li><strong>Selecione o curso</strong> que voce leciona.</li>
+              <li><strong>De um titulo</strong> claro para o aluno localizar.</li>
+              <li><strong>Anexe o arquivo</strong> e clique em publicar.</li>
+              <li>O material aparece em <strong>Meus materiais</strong> e no painel do admin.</li>
+            </ol>
+          </article>
+        </section>
+      </div>
+
+      <!-- MEUS MATERIAIS -->
+      <div data-panel="materiais" hidden>
+        <div class="app-heading">
+          <div>
+            <p class="kicker">Biblioteca</p>
+            <h1>Meus materiais</h1>
+            <p>Conteudos que voce publicou. Pre-visualize os arquivos enviados nesta sessao.</p>
+          </div>
+          <button class="neon-button" type="button" data-goto="enviar">Enviar material</button>
+        </div>
+        <article class="panel">
+          <div class="panel-title"><h2>Publicados</h2><span data-mat-count></span></div>
+          <div data-mat-list></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="painel.js"></script>
+  <script src="professor.js"></script>
+</body>
+</html>
