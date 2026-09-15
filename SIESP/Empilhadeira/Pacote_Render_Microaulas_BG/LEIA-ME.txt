@@ -1,0 +1,60 @@
+PACOTE DE RENDER — MICRO-AULAS "OPERADOR DE EMPILHADEIRA" (BG)
+==============================================================
+
+Este pacote tem tudo para gerar os 9 vídeos das micro-aulas (slides + locução)
+de forma automática. Você só precisa gerar os áudios da narração.
+
+CONTEÚDO
+--------
+/slides        15 slides em PNG 1920x1080 (deck do curso)
+/locucao       texto da narração de cada aula (.txt) — pronto para o TTS
+/audio         (vazio) coloque aqui os áudios gerados
+/videos        (saída) os MP4s aparecem aqui
+montagem.json  a "receita": para cada aula, quais slides, durações e textos de tela
+render.py      script que monta os vídeos
+LEIA-ME.txt    este arquivo
+
+PASSO A PASSO
+-------------
+1) GERAR A LOCUÇÃO (voz)
+   Para cada arquivo em /locucao (ex.: 02_aula1.txt), gere o áudio no seu TTS
+   (Kokoro -> OpenAI -> ElevenLabs/Cartesia). Voz clara, ritmo ~150 palavras/min.
+
+2) SALVAR OS ÁUDIOS
+   Salve cada áudio em /audio com o MESMO nome da aula:
+     audio/01_intro.mp3
+     audio/02_aula1.mp3
+     audio/03_aula2.mp3   ... e assim por diante
+   (aceita .mp3, .wav, .m4a, .aac)
+
+3) RENDERIZAR
+   Tenha o ffmpeg instalado (inclui ffprobe). Então rode:
+     python3 render.py
+   O script lê a duração de cada áudio e ajusta o tempo dos slides
+   automaticamente, depois exporta videos/<id>.mp4 em 1920x1080.
+
+   Dica: rodou sem áudio? O script gera um vídeo SILENCIOSO com as durações-alvo,
+   ótimo para conferir o ritmo dos slides antes de gravar a voz.
+
+4) LEGENDAS (opcional, recomendado)
+   A maioria assiste sem som. Gere legendas a partir do áudio com Whisper
+   e queime no vídeo (burn-in), fonte grande e alto contraste.
+   Exemplo:
+     whisper audio/02_aula1.mp3 --language Portuguese --output_format srt
+     ffmpeg -i videos/02_aula1.mp4 -vf "subtitles=02_aula1.srt:force_style='FontSize=22,Outline=2'" videos/02_aula1_leg.mp4
+
+5) PUBLICAR
+   Suba cada MP4 como uma aula na sua área de membros (Kiwify).
+
+PERSONALIZAÇÃO
+--------------
+- Resolução/FPS: edite RES_W, RES_H, FPS no topo do render.py.
+- Movimento nos slides (Ken Burns): dá para adicionar um zoompan no filtro de
+  vídeo do render.py; mantivemos slides estáticos por robustez.
+- Ordem/duração: ajuste o montagem.json (campo "cenas" -> "seg" é o peso de tempo
+  de cada slide dentro da aula).
+
+OBSERVAÇÃO IMPORTANTE (NR-11)
+-----------------------------
+Estes vídeos cobrem o conteúdo TEÓRICO. A habilitação válida pela NR-11 exige
+também a etapa prática supervisionada por profissional qualificado.

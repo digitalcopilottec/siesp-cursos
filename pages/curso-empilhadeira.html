@@ -3,112 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIESP | Operador de Empilhadeira</title>
+  <meta name="theme-color" content="#05080d">
+  <title>Operador de Empilhadeira | SIESP Cursos</title>
+  <link rel="icon" href="../assets/siesp-logo-neon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=28">
 </head>
-<body class="app-body">
-  <main class="app-shell course-app">
-    <aside class="sidebar">
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação do curso">
       <a class="brand" href="aluno.html">
-        <span class="brand-mark">S</span>
-        <span><strong>SIESP</strong><small>CURSO</small></span>
+        <span class="brand-mark"><img src="../assets/siesp-logo-neon.png" alt=""></span>
+        <span class="brand-word">SIESP<small>CURSO</small></span>
       </a>
-      <nav>
-        <a class="active" href="#aula">Aula</a>
-        <a href="#modulos">Modulos</a>
-        <a href="#material">PDF</a>
-        <a href="#prova">Prova</a>
-        <a href="#certificado">Certificado</a>
-      </nav>
-      <div class="login-preview">
-        <span>Conteudo na plataforma</span>
-        <strong>Sem download</strong>
-        <small>Login obrigatorio para assistir e consultar material.</small>
+
+      <div>
+        <p class="side-label">Curso</p>
+        <nav class="side-nav">
+          <a href="#aula" data-go-tab="transcricao"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg>Aulas<span class="count" data-side-aulas>0/9</span></a>
+          <a href="#conteudo" data-go-tab="apostila"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg>Apostila</a>
+          <a href="#conteudo" data-go-tab="prova"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Prova final</a>
+          <a href="#documentos"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-1.5 8L12 19l4.5 2L15 13"/></svg>Certificado</a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="side-label">Conta</p>
+        <nav class="side-nav">
+          <a href="aluno.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Painel do aluno</a>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <span class="pill">Progresso</span>
+        <strong data-side-progress>0% concluído</strong>
+        <div class="progress" style="margin-top:10px"><span data-side-bar></span></div>
       </div>
     </aside>
+    <div class="sidebar-scrim"></div>
+    <nav class="tabbar" aria-label="Navegação rápida">
+      <a href="#aula" data-go-tab="transcricao"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg><span>Aulas</span></a>
+      <a href="#conteudo" data-go-tab="apostila"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg><span>Apostila</span></a>
+      <a href="#conteudo" data-go-tab="prova"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Prova</span></a>
+      <a href="#documentos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-1.5 8L12 19l4.5 2L15 13"/></svg><span>Certificado</span></a>
+      <a href="aluno.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a>
+    </nav>
 
-    <section class="app-main">
-      <div class="app-heading">
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <p class="crumbs">Meus cursos / <strong>Operador de Empilhadeira</strong></p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill lime">NR-11 · 40h</span>
+        </div>
+      </header>
+
+      <div class="course-layout">
         <div>
-          <p class="kicker">Curso profissionalizante | 40h</p>
-          <h1>Operador de Empilhadeira</h1>
+          <article class="card player reveal" id="aula">
+            <div class="player-stage">
+              <img data-slide src="../assets/empilhadeira/slides/slide-01.png" alt="Slide da aula">
+              <p class="player-caption" data-caption aria-live="polite"></p>
+            </div>
+            <div class="player-bar">
+              <button class="round-btn" type="button" data-prev aria-label="Aula anterior">⏮</button>
+              <button class="round-btn primary" type="button" data-play aria-label="Reproduzir">▶</button>
+              <button class="round-btn" type="button" data-next aria-label="Próxima aula">⏭</button>
+              <div class="progress" data-seek role="slider" aria-label="Andamento da aula" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span data-lesson-bar></span></div>
+              <span class="time" data-time>0:00 / 0:00</span>
+              <button class="round-btn" type="button" data-voice aria-pressed="true" aria-label="Narração por voz" title="Narração por voz">🔊</button>
+              <button class="round-btn" type="button" data-cc aria-pressed="true" aria-label="Legendas" title="Legendas">CC</button>
+            </div>
+            <div class="lesson-info">
+              <div>
+                <p class="eyebrow" data-lesson-tag style="margin-bottom:10px">Aula 1 de 9</p>
+                <h2 data-lesson-title>Boas-vindas</h2>
+                <div class="player-highlights" data-highlights></div>
+              </div>
+              <button class="btn btn-sm" type="button" data-complete>Marcar como concluída</button>
+            </div>
+          </article>
+
+          <section class="card reveal" id="conteudo" style="margin-top:18px">
+            <div class="tab-strip" role="tablist" aria-label="Conteúdo da aula">
+              <button type="button" role="tab" aria-selected="true" data-tab="transcricao" id="t-transcricao" aria-controls="p-transcricao">Transcrição</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="apostila" id="t-apostila" aria-controls="p-apostila">Apostila online</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="prova" id="t-prova" aria-controls="p-prova">Prova final</button>
+            </div>
+
+            <div class="tab-panel transcript" role="tabpanel" id="p-transcricao" aria-labelledby="t-transcricao">
+              <p data-transcript></p>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="p-apostila" aria-labelledby="t-apostila" hidden>
+              <p class="muted" style="margin-bottom:14px">Material de consulta disponível apenas dentro da plataforma.</p>
+              <iframe class="pdf-frame" data-src="../assets/empilhadeira/docs/apostila-operador-empilhadeira.pdf#toolbar=0&amp;navpanes=0" title="Apostila do curso Operador de Empilhadeira"></iframe>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="p-prova" aria-labelledby="t-prova" hidden>
+              <div data-quiz-locked hidden>
+                <div class="quiz-result fail" style="margin-top:0">
+                  <div><strong>Prova bloqueada</strong><p class="muted" data-quiz-lock-text>Conclua todas as aulas para liberar a prova.</p></div>
+                  <button class="btn btn-sm" type="button" data-demo-complete title="Atalho só para testar a demonstração">Concluir aulas (demo)</button>
+                </div>
+              </div>
+              <form data-quiz hidden>
+                <div class="panel-head">
+                  <h2>Prova final · 10 questões</h2>
+                  <span>Nota mínima 70%</span>
+                </div>
+                <div data-questions></div>
+                <div class="quiz-result" data-quiz-result hidden></div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+                  <button class="btn btn-primary" type="submit">Enviar respostas</button>
+                  <button class="btn" type="button" data-quiz-retry hidden>Refazer prova</button>
+                </div>
+              </form>
+            </div>
+          </section>
         </div>
-        <a class="btn-ghost" href="aluno.html">Voltar ao aluno</a>
+
+        <aside class="course-rail">
+          <section class="card reveal">
+            <div class="panel-head"><h2>Aulas</h2><span data-rail-count>0 de 9</span></div>
+            <div class="progress" style="margin-bottom:14px"><span data-rail-bar></span></div>
+            <div class="lesson-list" data-lessons></div>
+          </section>
+
+          <section class="card doc-card reveal" id="documentos">
+            <div class="panel-head" style="margin-bottom:0"><h2>Certificado</h2><span class="pill gold">Incluso</span></div>
+            <div class="doc-preview"><div data-doc="certificado"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button class="btn btn-gold btn-sm" type="button" data-open-doc="certificado">Certificado</button>
+              <button class="btn btn-sm" type="button" data-open-doc="carteirinha">Carteirinha</button>
+            </div>
+          </section>
+        </aside>
       </div>
+    </main>
+  </div>
 
-      <section class="course-studio" id="aula">
-        <article class="course-player">
-          <button class="play-round" type="button">▶</button>
-          <p class="kicker" id="lessonTag">Modulo 01</p>
-          <h2 id="lessonTitle">Introducao e responsabilidade do operador</h2>
-          <p id="lessonSummary">Assista a aula, revise o slide, consulte o PDF e responda a atividade.</p>
-        </article>
-        <aside class="lesson-side">
-          <article class="lesson-card">
-            <span>Progresso</span>
-            <strong>38%</strong>
-            <div class="progress-line"><span style="width:38%"></span></div>
-          </article>
-          <article class="lesson-card">
-            <span>Acesso</span>
-            <strong>Ativo</strong>
-            <p>Videoaulas, PDF e prova liberados para o aluno comprador.</p>
-          </article>
-        </aside>
-      </section>
-
-      <section class="course-content-grid">
-        <div class="panel" id="modulos">
-          <div class="panel-title">
-            <h2>Modulos do curso</h2>
-            <span>Clique em Abrir para ver aula, slide e atividade</span>
-          </div>
-          <div class="module-list" id="moduleList"></div>
-        </div>
-        <aside class="slides-viewer">
-          <h2>Slide do modulo</h2>
-          <img id="slideImage" src="../assets/empilhadeira/slides/slide-01.png" alt="Slide do modulo atual">
-          <article class="lesson-card">
-            <h3 id="slideTitle">Apostila online</h3>
-            <p id="slideText">Conteudo de leitura dentro da plataforma.</p>
-          </article>
-        </aside>
-      </section>
-
-      <section class="panel protected-pdf" id="material">
-        <div class="panel-title">
-          <h2>PDF do material</h2>
-          <span>Visualizacao interna da plataforma</span>
-        </div>
-        <iframe src="../assets/empilhadeira/docs/apostila-operador-empilhadeira.pdf#toolbar=0&navpanes=0&scrollbar=1" title="Apostila do curso"></iframe>
-      </section>
-
-      <section class="quiz-zone" id="prova">
-        <article class="quiz-card">
-          <p class="kicker">Prova online</p>
-          <h2>Questao 01</h2>
-          <p>Qual e a principal responsabilidade do operador de empilhadeira?</p>
-          <label><input type="radio" name="q1"> Operar com a maior velocidade possivel.</label>
-          <label><input type="radio" name="q1"> Movimentar cargas com seguranca, respeitando capacidade, ambiente e pessoas.</label>
-          <label><input type="radio" name="q1"> Usar os garfos para elevar pessoas quando necessario.</label>
-          <button type="button">Salvar resposta</button>
-        </article>
-        <article class="certificate-card" id="certificado">
-          <span>SIESP CURSOS</span>
-          <strong>Certificado + Carteirinha</strong>
-          <small>Libera apos conclusao das aulas e nota minima de 70%.</small>
-          <div class="document-actions">
-            <button type="button">Gerar certificado</button>
-            <button type="button">Gerar carteirinha</button>
-          </div>
-        </article>
-      </section>
-    </section>
-  </main>
-
-  <script src="curso-empilhadeira.js"></script>
+  <script src="curso-dados.js?v=28"></script>
+  <script type="module" src="../app.js?v=28"></script>
+  <script type="module" src="curso-empilhadeira.js?v=28"></script>
 </body>
 </html>

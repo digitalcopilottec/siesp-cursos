@@ -3,44 +3,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIESP | Checkout</title>
+  <meta name="theme-color" content="#05080d">
+  <title>Checkout | SIESP Cursos</title>
+  <link rel="icon" href="../assets/siesp-logo-neon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=28">
 </head>
-<body class="site-body">
-  <header class="topbar">
+<body>
+  <header class="simple-header">
     <a class="brand" href="../index.html">
-      <span class="brand-mark">S</span>
-      <span><strong>SIESP</strong><small>CHECKOUT</small></span>
+      <span class="brand-mark"><img src="../assets/siesp-logo-neon.png" alt=""></span>
+      <span class="brand-word">SIESP<small>CHECKOUT</small></span>
     </a>
-    <nav class="main-nav"><a href="../index.html#cursos">Voltar</a><a href="aluno.html">Ja sou aluno</a></nav>
+    <span class="secure"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro</span>
   </header>
 
-  <main class="checkout-page">
-    <section class="checkout-card">
-      <div>
-        <p class="kicker">Compra segura</p>
-        <h1>Operador de Empilhadeira</h1>
-        <p>Ao finalizar a compra, o aluno recebe login e senha para acessar aulas, apostila online, prova, certificado e carteirinha digital.</p>
-        <div class="checkout-benefits">
-          <span>40h de formacao</span>
-          <span>Apostila online</span>
-          <span>Prova online</span>
-          <span>Certificado + carteirinha</span>
+  <main class="checkout">
+    <div>
+      <div class="stepper" aria-label="Etapas da compra">
+        <span class="is-active"><b>1</b>Dados</span>
+        <span class="is-active"><b>2</b>Pagamento</span>
+        <span><b>3</b>Acesso liberado</span>
+      </div>
+
+      <div class="page-head reveal" style="margin-bottom:22px">
+        <div>
+          <p class="eyebrow">Finalizar matrícula</p>
+          <h1 style="font-size:clamp(32px,4vw,52px)">Falta pouco para <span class="serif">começar.</span></h1>
         </div>
       </div>
-      <form class="checkout-form">
-        <h2>Dados do aluno</h2>
-        <label>Nome completo<input type="text" value="Maria Souza"></label>
-        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
-        <label>CPF<input type="text" value="000.000.000-00"></label>
-        <label>Forma de pagamento<select><option>Pix</option><option>Cartao de credito</option><option>Boleto</option></select></label>
-        <div class="total-row"><span>Total</span><strong>R$ 197,00</strong></div>
-        <a class="btn-primary" href="portal.html?curso=empilhadeira&acao=cadastro">Finalizar e criar acesso</a>
+
+      <form class="card reveal" id="checkout" novalidate>
+        <section>
+          <h2>1. Seus dados</h2>
+          <p class="muted" style="margin:4px 0 16px">Eles aparecem no certificado e na carteirinha.</p>
+          <div class="form-grid">
+            <label class="field full">
+              <span>Nome completo</span>
+              <input type="text" name="nome" autocomplete="name" placeholder="Como deve sair no certificado" required minlength="3">
+              <small class="error">Informe seu nome completo.</small>
+            </label>
+            <label class="field">
+              <span>E-mail</span>
+              <input type="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+              <small class="error">Informe um e-mail válido.</small>
+            </label>
+            <label class="field">
+              <span>CPF</span>
+              <input type="text" name="cpf" inputmode="numeric" placeholder="000.000.000-00" data-mask="cpf" required minlength="14">
+              <small class="error">CPF incompleto.</small>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Forma de pagamento</h2>
+          <div class="pay-options" role="radiogroup" aria-label="Forma de pagamento" style="margin-top:16px">
+            <label class="pay-option"><input type="radio" name="pagamento" value="pix" checked><strong>Pix</strong><small>Aprovação imediata</small></label>
+            <label class="pay-option"><input type="radio" name="pagamento" value="cartao"><strong>Cartão</strong><small>Até 6x sem juros</small></label>
+            <label class="pay-option"><input type="radio" name="pagamento" value="boleto"><strong>Boleto</strong><small>Até 2 dias úteis</small></label>
+          </div>
+
+          <div class="pay-panel card" data-pay="pix" style="margin-top:14px">
+            <div class="pix-box">
+              <svg class="qr" viewBox="0 0 29 29" aria-label="QR Code ilustrativo" role="img" data-qr></svg>
+              <div>
+                <strong>Pague com Pix</strong>
+                <p class="muted" style="margin:6px 0 12px">O QR Code real é gerado ao confirmar. Nesta demonstração ele é ilustrativo.</p>
+                <button class="btn btn-sm" type="button" data-copy-pix>Copiar código Pix</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-panel card" data-pay="cartao" style="margin-top:14px" hidden>
+            <p class="muted" style="margin-bottom:14px">Os dados do cartão são pedidos pelo intermediador de pagamento na confirmação. Aqui você escolhe o parcelamento.</p>
+            <label class="field">
+              <span>Parcelamento</span>
+              <select name="parcelas" data-parcelas></select>
+            </label>
+          </div>
+
+          <div class="pay-panel card" data-pay="boleto" style="margin-top:14px" hidden>
+            <p class="muted">O boleto é gerado ao confirmar e vence em 2 dias úteis. O acesso é liberado após a compensação.</p>
+          </div>
+        </section>
+
+        <label class="checkbox">
+          <input type="checkbox" name="termos" required>
+          Concordo com os termos de uso e a política de privacidade.
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit" data-submit>Confirmar matrícula · R$ 197,00</button>
       </form>
-    </section>
+    </div>
+
+    <aside class="summary">
+      <div class="card reveal">
+        <div class="summary-course">
+          <img src="../assets/course-empilhadeira-neon.png" alt="">
+          <div>
+            <span class="pill lime">NR-11</span>
+            <h3 style="margin-top:8px">Operador de Empilhadeira</h3>
+            <p class="muted">40h · 9 aulas · acesso online</p>
+          </div>
+        </div>
+
+        <ul class="check-list" style="margin:20px 0">
+          <li>Videoaulas com narração e legendas</li>
+          <li>Apostila online completa</li>
+          <li>Prova final com correção automática</li>
+          <li>Certificado e carteirinha digital</li>
+        </ul>
+
+        <div class="coupon" style="margin-bottom:16px">
+          <input class="input" type="text" placeholder="Cupom de desconto" aria-label="Cupom de desconto" data-coupon>
+          <button class="btn btn-sm" type="button" data-apply-coupon>Aplicar</button>
+        </div>
+
+        <div class="summary-lines">
+          <div><span>Curso</span><span>R$ 197,00</span></div>
+          <div data-discount-row hidden><span>Desconto</span><span data-discount style="color:var(--ok)">− R$ 0,00</span></div>
+          <div class="total"><span>Total</span><span data-total>R$ 197,00</span></div>
+        </div>
+      </div>
+
+      <div class="guarantee reveal">
+        <span aria-hidden="true">🛡️</span>
+        <p><strong>Garantia de 7 dias.</strong> Se não for o que você esperava, devolvemos seu dinheiro, conforme o Código de Defesa do Consumidor.</p>
+      </div>
+    </aside>
   </main>
+
+  <script type="module" src="../app.js?v=28"></script>
+  <script type="module">
+    import { store, toast } from '../app.js?v=28';
+
+    const PRICE = 197;
+    let discount = 0;
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const form = document.querySelector('#checkout');
+
+    function totals() {
+      const total = PRICE - discount;
+      document.querySelector('[data-total]').textContent = brl(total);
+      document.querySelector('[data-discount]').textContent = `− ${brl(discount)}`;
+      document.querySelector('[data-discount-row]').hidden = !discount;
+      document.querySelector('[data-submit]').textContent = `Confirmar matrícula · ${brl(total)}`;
+      document.querySelector('[data-parcelas]').innerHTML = [1, 2, 3, 4, 5, 6]
+        .map((n) => `<option value="${n}">${n}x de ${brl(total / n)} sem juros</option>`)
+        .join('');
+    }
+    totals();
+
+    // Troca de painel conforme a forma de pagamento.
+    form.querySelectorAll('input[name="pagamento"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('[data-pay]').forEach((panel) => (panel.hidden = panel.dataset.pay !== radio.value));
+      });
+    });
+
+    // QR ilustrativo: padrão determinístico com os três marcadores de canto.
+    (function drawQR() {
+      const svg = document.querySelector('[data-qr]');
+      let seed = 197;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#000"/>`;
+      let cells = '';
+      for (let y = 0; y < 29; y++) {
+        for (let x = 0; x < 29; x++) {
+          const inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+          if (!inFinder && rand() > 0.52) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`;
+        }
+      }
+      svg.innerHTML = cells + finder(0, 0) + finder(22, 0) + finder(0, 22);
+    })();
+
+    document.querySelector('[data-copy-pix]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('00020126-SIESP-DEMO-PIX-19700');
+        toast('Código Pix de demonstração copiado.');
+      } catch {
+        toast('Não foi possível copiar neste navegador.');
+      }
+    });
+
+    document.querySelector('[data-apply-coupon]').addEventListener('click', () => {
+      const code = document.querySelector('[data-coupon]').value.trim().toUpperCase();
+      if (code === 'SIESP10') {
+        discount = Math.round(PRICE * 0.1 * 100) / 100;
+        toast('Cupom aplicado: 10% de desconto.');
+      } else {
+        discount = 0;
+        toast(code ? 'Cupom inválido. Na demo, use SIESP10.' : 'Digite um cupom.');
+      }
+      totals();
+    });
+
+    document.querySelectorAll('[data-mask="cpf"]').forEach((input) => {
+      input.addEventListener('input', () => {
+        const d = input.value.replace(/\D/g, '').slice(0, 11);
+        input.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let ok = true;
+      form.querySelectorAll('input[required]').forEach((input) => {
+        const valid = input.type === 'checkbox' ? input.checked : input.checkValidity();
+        input.closest('.field')?.classList.toggle('has-error', !valid);
+        if (!valid) ok = false;
+      });
+      if (!ok) {
+        toast(form.termos.checked ? 'Confira os campos destacados.' : 'Confira os campos e aceite os termos.');
+        return;
+      }
+      const button = document.querySelector('[data-submit]');
+      button.disabled = true;
+      button.textContent = 'Processando pagamento…';
+      store.write({
+        aluno: { nome: form.nome.value.trim(), email: form.email.value.trim(), cpf: form.cpf.value },
+        compraEm: new Date().toISOString(),
+        pagamento: form.pagamento.value,
+      });
+      setTimeout(() => {
+        document.querySelectorAll('.stepper span').forEach((s) => s.classList.add('is-active'));
+        toast('Matrícula confirmada! Crie sua senha para acessar.');
+        setTimeout(() => (location.href = 'portal.html?curso=empilhadeira&acao=cadastro'), 900);
+      }, 1000);
+    });
+  </script>
 </body>
 </html>
