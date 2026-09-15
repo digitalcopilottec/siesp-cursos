@@ -1,5 +1,6 @@
-import { store, toast } from '../app.js?v=36';
-import { loadCatalog, findCourse, mediaURL } from '../catalogo.js?v=36';
+import { store, toast } from '../app.js?v=40';
+import { loadCatalog, findCourse, mediaURL } from '../catalogo.js?v=40';
+import { API_URL } from '../config.js?v=40';
 
 // Cursos vêm do catálogo do painel administrativo.
 const params = new URLSearchParams(location.search);
@@ -105,13 +106,55 @@ document.querySelector('#form-login').addEventListener('submit', (event) => {
   enter(form, saved?.email === email ? saved : { nome: 'Maria Souza', email });
 });
 
-document.querySelector('#form-cadastro').addEventListener('submit', (event) => {
+document.querySelector('#form-cadastro').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
-  enter(form, {
+  const aluno = {
     nome: form.nome.value.trim(),
     email: form.email.value.trim(),
     cpf: form.cpf.value,
     telefone: form.telefone.value,
-  });
+  };
+  if (!API_URL) {
+    enter(form, aluno);
+    return;
+  }
+  if (!validate(form)) {
+    toast('Confira os campos destacados.');
+    return;
+  }
+
+  // Com a integração ativa, confirma na Cakto (via servidor) que o e-mail e o CPF compraram.
+  const button = form.querySelector('[type="submit"]');
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Verificando sua compra…';
+  try {
+    const res = await fetch(`${API_URL}/api/acesso`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: aluno.email, cpf: aluno.cpf }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      toast(body.erro || 'Não encontramos uma compra aprovada para este e-mail e CPF.');
+      button.disabled = false;
+      button.textContent = label;
+      return;
+    }
+    const liberados = body.cursos.filter((c) => c.acesso === 'liberado').map((c) => c.curso).filter(Boolean);
+    if (!liberados.length) {
+      toast('Sua compra ainda não está aprovada ou foi reembolsada.');
+      button.disabled = false;
+      button.textContent = label;
+      return;
+    }
+    store.write({ aluno: { ...aluno, nome: aluno.nome || body.aluno.nome }, cursosLiberados: liberados, compraEm: new Date().toISOString() });
+    toast('Compra confirmada. Bem-vindo!');
+    setTimeout(() => (location.href = 'aluno.html'), 600);
+  } catch {
+    toast('Sem conexão com o servidor. Tente novamente em instantes.');
+    button.disabled = false;
+    button.textContent = label;
+  }
 });

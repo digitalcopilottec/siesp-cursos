@@ -3,3 +3,7 @@
 node_modules/
 dist/
 build/
+
+# segredos locais do Worker
+worker/.dev.vars
+.wrangler/

@@ -143,6 +143,23 @@ export function uid(prefix = 'id') {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
+/* ---------- Cakto ---------- */
+
+// Aceita o link completo (https://pay.cakto.com.br/CODIGO) e devolve o código da oferta.
+export function caktoOfferId(link) {
+  const match = String(link || '').trim().match(/^https:\/\/pay\.cakto\.com\.br\/([A-Za-z0-9_-]+)\/?(?:[?#].*)?$/);
+  return match ? match[1] : null;
+}
+
+export function caktoCheckoutUrl(course) {
+  return course?.cakto?.ofertaId ? `https://pay.cakto.com.br/${course.cakto.ofertaId}` : null;
+}
+
+// Mapa oferta -> curso para colar em CAKTO_OFERTAS no Worker.
+export function caktoOffersMap(data = loadCatalog()) {
+  return Object.fromEntries(data.cursos.filter((c) => c.cakto?.ofertaId).map((c) => [c.cakto.ofertaId, c.id]));
+}
+
 export function findCourse(id, data = loadCatalog()) {
   return data.cursos.find((c) => c.id === id) || null;
 }

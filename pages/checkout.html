@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=36">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
 <body>
   <header class="simple-header">
@@ -32,6 +32,22 @@
           <p class="eyebrow">Finalizar matrícula</p>
           <h1 style="font-size:clamp(32px,4vw,52px)">Falta pouco para <span class="serif">começar.</span></h1>
         </div>
+      </div>
+
+      <div class="card reveal cakto-pay" data-cakto-pay hidden>
+        <span class="pill ok">Pagamento seguro</span>
+        <h2>Finalize na Cakto</h2>
+        <p class="muted">O pagamento é processado pela Cakto, com Pix, cartão em até 12x ou boleto. Assim que for aprovado, você recebe o e-mail de confirmação e o acesso ao curso é liberado automaticamente.</p>
+        <ul class="check-list">
+          <li>Use o mesmo e-mail e CPF para entrar no portal depois</li>
+          <li>Cupons de desconto são aplicados na página da Cakto</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <a class="btn btn-primary btn-block" data-cakto-link href="#" rel="noopener">
+          Ir para o pagamento
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <small class="muted">Você será redirecionado para pay.cakto.com.br</small>
       </div>
 
       <form class="card reveal" id="checkout" novalidate>
@@ -136,10 +152,10 @@
     </aside>
   </main>
 
-  <script type="module" src="../app.js?v=36"></script>
+  <script type="module" src="../app.js?v=40"></script>
   <script type="module">
-    import { store, toast } from '../app.js?v=36';
-    import { loadCatalog, findCourse, coursePrice, applyCoupon, registerCouponUse, mediaURL } from '../catalogo.js?v=36';
+    import { store, toast } from '../app.js?v=40';
+    import { loadCatalog, findCourse, coursePrice, applyCoupon, registerCouponUse, mediaURL, caktoCheckoutUrl } from '../catalogo.js?v=40';
 
     // Curso e preço vêm do catálogo do painel administrativo.
     const catalog = loadCatalog();
@@ -160,6 +176,16 @@
     document.querySelector('[data-co-full]').textContent = brl(price.cheio);
     document.querySelector('[data-promo-row]').hidden = !price.promo;
     document.querySelector('[data-co-promo]').textContent = `− ${brl(price.cheio - price.final)}`;
+
+    // Com link da Cakto, o pagamento acontece lá; o formulário de demonstração sai de cena.
+    const caktoUrl = caktoCheckoutUrl(course);
+    if (caktoUrl && course.status === 'aberto') {
+      document.querySelector('#checkout').hidden = true;
+      document.querySelector('.coupon').hidden = true;
+      document.querySelector('[data-cakto-pay]').hidden = false;
+      document.querySelector('[data-cakto-link]').href = caktoUrl;
+      document.querySelector('.stepper span:nth-child(2)').lastChild.textContent = 'Pagamento na Cakto';
+    }
 
     if (course.status !== 'aberto') {
       const submit = document.querySelector('[data-submit]');

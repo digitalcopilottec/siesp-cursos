@@ -1,0 +1,24 @@
+name = "siesp-cakto"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+# Crie o KV com:  npx wrangler kv namespace create PEDIDOS
+# e cole o id gerado abaixo.
+[[kv_namespaces]]
+binding = "PEDIDOS"
+id = "COLE_AQUI_O_ID_DO_KV"
+
+[vars]
+# Endereços do site que podem chamar a API (separados por vírgula).
+ALLOWED_ORIGINS = "http://localhost:8765,http://127.0.0.1:8765"
+
+# Qual curso cada oferta (ou produto) da Cakto libera.
+# A chave é o código da oferta, o final do link pay.cakto.com.br/<CODIGO>,
+# ou o id do produto na Cakto. O valor é o id do curso no painel da SIESP.
+CAKTO_OFERTAS = '{"CODIGO_DA_OFERTA_EMPILHADEIRA": "empilhadeira"}'
+
+# Segredos (NÃO coloque aqui). Cadastre com:
+#   npx wrangler secret put CAKTO_WEBHOOK_SECRET
+#   npx wrangler secret put ADMIN_TOKEN
+#   npx wrangler secret put CAKTO_CLIENT_ID       (opcional, para ler pedidos da API)
+#   npx wrangler secret put CAKTO_CLIENT_SECRET   (opcional)

@@ -1,5 +1,5 @@
 // Painel administrativo: cursos (aulas em vídeo e materiais em PDF), preços e promoções.
-import { toast } from '../app.js?v=36';
+import { toast } from '../app.js?v=40';
 import {
   loadCatalog,
   saveCatalog,
@@ -13,7 +13,11 @@ import {
   files,
   mediaURL,
   formatBytes,
-} from '../catalogo.js?v=36';
+  caktoOfferId,
+  caktoCheckoutUrl,
+  caktoOffersMap,
+} from '../catalogo.js?v=40';
+import { API_URL } from '../config.js?v=40';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -84,7 +88,7 @@ function renderCourses() {
       const st = STATUS[c.status] || STATUS.rascunho;
       return `<tr data-id="${esc(c.id)}">
         <td data-label="Curso"><span class="cell-title"><img data-cover="${esc(c.id)}" alt="">
-          <span><strong>${esc(c.titulo)}</strong><small class="muted">${esc(c.nr || '')}${c.cargaHoraria ? ` · ${c.cargaHoraria}h` : ''}</small></span></span></td>
+          <span><strong>${esc(c.titulo)}</strong><small class="muted">${esc(c.nr || '')}${c.cargaHoraria ? ` · ${c.cargaHoraria}h` : ''}${c.cakto?.ofertaId ? ' · <span class="cakto-tag">Cakto</span>' : ''}</small></span></span></td>
         <td data-label="Status"><span class="pill ${st.pill}">${st.label}</span></td>
         <td class="num" data-label="Preço">${
           price.promo
@@ -269,6 +273,11 @@ function openCourseEditor(original) {
             </select>
           </label>
           <label class="field"><span>Comissão de afiliado (%)</span><input name="comissao" type="number" min="0" max="90" step="1"></label>
+          <label class="field full"><span>Link do checkout na Cakto</span>
+            <input name="caktoLink" type="url" inputmode="url" placeholder="https://pay.cakto.com.br/CODIGO">
+            <small class="error">Cole o link completo da oferta, começando com https://pay.cakto.com.br/</small>
+            <small class="field-hint" data-cakto-hint>Com o link, o botão Matricular leva o aluno para o pagamento na Cakto.</small>
+          </label>
         </div>
         <div class="price-preview" data-price-preview></div>
       </form>
@@ -291,6 +300,7 @@ function openCourseEditor(original) {
   pricing.precoPromo.value = draft.precoPromo || '';
   pricing.status.value = draft.status;
   pricing.comissao.value = draft.comissao ?? 30;
+  pricing.caktoLink.value = caktoCheckoutUrl(draft) || '';
 
   // Abas
   const tabs = [...dialog.querySelectorAll('[data-tab]')];
@@ -612,6 +622,10 @@ function openCourseEditor(original) {
     const preco = Number(pricing.preco.value);
     const promoRaw = pricing.precoPromo.value.trim();
     const promo = promoRaw ? Number(promoRaw) : null;
+    const caktoLink = pricing.caktoLink.value.trim();
+    const ofertaId = caktoLink ? caktoOfferId(caktoLink) : null;
+    pricing.caktoLink.closest('.field').classList.toggle('has-error', Boolean(caktoLink) && !ofertaId);
+    if (caktoLink && !ofertaId) return selectTab('preco'), pricing.caktoLink.focus();
 
     info.titulo.closest('.field').classList.toggle('has-error', titulo.length < 3);
     pricing.preco.closest('.field').classList.toggle('has-error', !(preco > 0));
@@ -637,6 +651,7 @@ function openCourseEditor(original) {
       precoPromo: promo,
       status: pricing.status.value,
       comissao: Number(pricing.comissao.value) || 0,
+      cakto: ofertaId ? { ofertaId } : null,
       aulas: draft.aulas.map((a) => ({ ...a, titulo: a.titulo.trim() || 'Aula sem título' })),
       atualizadoEm: now,
     });
@@ -969,12 +984,103 @@ function openPromoEditor(original) {
   form.codigo.focus();
 }
 
+/* ---------- Integração Cakto ---------- */
+
+const TOKEN_KEY = 'siesp-admin-token';
+const readToken = () => {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+};
+
+async function adminFetch(path) {
+  const res = await fetch(`${API_URL}${path}`, { headers: { authorization: `Bearer ${readToken()}` } });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.erro || `Erro ${res.status}`);
+  return body;
+}
+
+function renderCakto() {
+  const box = $('[data-cakto]');
+  if (!box) return;
+  const map = caktoOffersMap(data);
+  const linked = data.cursos.filter((c) => c.cakto?.ofertaId);
+  const pending = data.cursos.filter((c) => c.status === 'aberto' && !c.cakto?.ofertaId);
+
+  $('[data-cakto-api]').textContent = API_URL || 'não configurada (modo demonstração)';
+  $('[data-cakto-api]').className = `pill ${API_URL ? 'ok' : 'gold'}`;
+  $('[data-cakto-webhook]').textContent = API_URL ? `${API_URL}/webhooks/cakto` : 'disponível depois do deploy do Worker';
+  $('[data-cakto-linked]').innerHTML = linked.length
+    ? linked
+        .map((c) => `<div><span>${esc(c.titulo)}</span><a class="link-arrow" href="${esc(caktoCheckoutUrl(c))}" target="_blank" rel="noopener">${esc(c.cakto.ofertaId)}</a></div>`)
+        .join('')
+    : '<p class="muted">Nenhum curso com link da Cakto ainda. Edite um curso e cole o link na aba “Preço e publicação”.</p>';
+  $('[data-cakto-pending]').hidden = !pending.length;
+  $('[data-cakto-pending]').textContent = pending.length
+    ? `Atenção: ${pending.map((c) => c.titulo).join(', ')} está com matrícula aberta sem link da Cakto e ainda usa o checkout de demonstração.`
+    : '';
+  $('[data-cakto-map]').textContent = JSON.stringify(map);
+  $('[data-cakto-token]').value = readToken();
+  $('[data-cakto-connect]').disabled = !API_URL;
+}
+
+async function loadCaktoOrders() {
+  const out = $('[data-cakto-orders]');
+  out.innerHTML = '<p class="muted">Consultando o servidor…</p>';
+  try {
+    const status = await adminFetch('/api/admin/status');
+    $('[data-cakto-status]').innerHTML = `
+      <span class="pill ${status.webhook ? 'ok' : 'warn'}">Webhook ${status.webhook ? 'configurado' : 'sem segredo'}</span>
+      <span class="pill ${status.api ? 'ok' : ''}">Cakto API ${status.api ? 'conectada' : 'sem chaves'}</span>
+      <span class="pill">${Object.keys(status.ofertas || {}).length} ofertas mapeadas</span>`;
+    const { pedidos } = await adminFetch('/api/admin/pedidos?limite=20');
+    out.innerHTML = pedidos.length
+      ? pedidos
+          .map((o) => {
+            const course = data.cursos.find((c) => c.id === o.curso);
+            const pill = o.acesso === 'liberado' ? 'ok' : o.acesso === 'pendente' ? 'gold' : 'warn';
+            return `<div>
+              <div class="grow"><span class="avatar">${esc((o.cliente.nome || o.cliente.email || '?')[0].toUpperCase())}</span>
+                <div><strong>${esc(o.cliente.nome || o.cliente.email)}</strong><small>${esc(course?.titulo || o.produto.nome || 'Oferta sem curso mapeado')} · ${esc(o.metodo || '')} · ${dateBR(o.atualizadoEm)}</small></div></div>
+              <div style="text-align:right"><strong>${o.valor != null ? brl(o.valor) : '—'}</strong><br><span class="pill ${pill}">${esc(o.acesso)}</span></div>
+            </div>`;
+          })
+          .join('')
+      : '<p class="muted">Nenhum pedido recebido ainda. Faça uma venda de teste na Cakto ou use “Testar webhook” no painel dela.</p>';
+  } catch (error) {
+    $('[data-cakto-status]').innerHTML = '<span class="pill warn">Sem conexão</span>';
+    out.innerHTML = `<p class="muted">Não foi possível consultar o servidor: ${esc(error.message)}. Confira o endereço em config.js e o token.</p>`;
+  }
+}
+
+if ($('[data-cakto]')) {
+  $('[data-cakto-connect]').addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(TOKEN_KEY, $('[data-cakto-token]').value.trim());
+    } catch {
+      /* sem sessionStorage: usa só nesta chamada */
+    }
+    loadCaktoOrders();
+  });
+  $('[data-cakto-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(caktoOffersMap(data)));
+      toast('Mapa de ofertas copiado. Cole em CAKTO_OFERTAS no Worker.');
+    } catch {
+      toast('Não foi possível copiar. Selecione o texto manualmente.');
+    }
+  });
+}
+
 /* ---------- Geral ---------- */
 
 function renderAll() {
   renderCourses();
   renderPromos();
   renderHistory();
+  renderCakto();
 }
 
 $('[data-reset-catalog]').addEventListener('click', async () => {

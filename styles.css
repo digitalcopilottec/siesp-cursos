@@ -3757,6 +3757,145 @@ h3 {
   display: block;
 }
 
+.cakto-pay {
+  display: grid;
+  gap: 14px;
+}
+
+.cakto-pay .check-list {
+  margin: 4px 0 8px;
+}
+
+.cakto-pay > small {
+  text-align: center;
+}
+
+/* Integração Cakto */
+.cakto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.cakto-block {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--tint-1);
+}
+
+.cakto-block h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.cakto-block .panel-head h3 {
+  margin: 0;
+}
+
+.cakto-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cakto-steps li::marker {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.cakto-block code,
+.code-box code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--tint-3);
+  color: var(--lime);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cakto-info > div {
+  flex-wrap: wrap;
+}
+
+.cakto-info .pill {
+  white-space: normal;
+  text-align: left;
+}
+
+.code-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(5, 8, 13, 0.7);
+}
+
+.code-box code {
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+
+.cakto-warning {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(244, 216, 149, 0.35);
+  border-radius: 10px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.cakto-tag {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(127, 212, 139, 0.15);
+  color: var(--ok);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.field-hint {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.cakto-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cakto-connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cakto-connect .field {
+  flex: 1 1 260px;
+}
+
+.cakto-connect .btn {
+  min-height: 50px;
+}
+
+@media (max-width: 960px) {
+  .cakto-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Curso ---------- */
 
 .player {

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -362,7 +362,7 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=36"></script>
+  <script type="module" src="app.js?v=40"></script>
   <script type="module">
     // Vídeo do hero: botão de pausa e respeito a "reduzir movimento".
     const video = document.querySelector('[data-hero-video]');
@@ -382,7 +382,7 @@
     document.getElementById('ano').textContent = new Date().getFullYear();
 
     // Catálogo: cursos, preços e status vêm do painel administrativo.
-    const { loadCatalog, coursePrice, mediaURL, brl } = await import('./catalogo.js?v=36');
+    const { loadCatalog, coursePrice, mediaURL, brl, caktoCheckoutUrl } = await import('./catalogo.js?v=40');
     const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
     const grid = document.querySelector('[data-catalog-grid]');
     const cursos = loadCatalog().cursos.filter((c) => c.status !== 'rascunho');
@@ -405,7 +405,7 @@
               <div class="price"><small>${price.promo ? `de <s>${brl(price.cheio, 0)}</s> por` : aberto ? 'à vista' : 'previsto'}</small><strong>${brl(price.final, price.final % 1 ? 2 : 0)}</strong></div>
               ${
                 aberto
-                  ? `<a class="btn btn-primary btn-sm" href="pages/checkout.html?curso=${encodeURIComponent(c.id)}">Matricular</a>`
+                  ? `<a class="btn btn-primary btn-sm" href="${esc(caktoCheckoutUrl(c) || `pages/checkout.html?curso=${encodeURIComponent(c.id)}`)}">Matricular</a>`
                   : `<a class="btn btn-sm" href="pages/portal.html?curso=${encodeURIComponent(c.id)}&acao=cadastro">Avise-me</a>`
               }
             </div>
