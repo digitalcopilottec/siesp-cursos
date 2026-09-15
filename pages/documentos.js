@@ -1,6 +1,6 @@
 // Certificado e carteirinha: montados com os dados do aluno e liberados só
 // quando as aulas estão concluídas e a prova foi aprovada.
-import { courseStatus, store, toast, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=28';
+import { courseStatus, store, toast, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=29';
 
 function validationCode(email) {
   let hash = 0;
@@ -17,11 +17,11 @@ export function certificateHTML(status) {
   return `
     <div class="certificate print-area">
             <div class="cert-frame">
-              <img class="cert-watermark" src="../assets/siesp-logo-neon.png" alt="">
+              <img class="cert-watermark" src="../assets/brand/siesp-emblema.png" alt="">
               <span class="cert-corner tl"></span><span class="cert-corner tr"></span><span class="cert-corner bl"></span><span class="cert-corner br"></span>
               <div class="cert-code"><svg class="cert-qr" viewBox="0 0 21 21" aria-hidden="true"><path d="M10 0h1v1h-1z M12 0h1v1h-1z M10 1h1v1h-1z M11 2h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M8 4h1v1h-1z M10 4h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M8 6h1v1h-1z M10 6h1v1h-1z M9 7h1v1h-1z M12 7h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M10 8h1v1h-1z M13 8h1v1h-1z M17 8h1v1h-1z M18 8h1v1h-1z M19 8h1v1h-1z M20 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M8 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z M16 9h1v1h-1z M1 10h1v1h-1z M5 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M15 10h1v1h-1z M16 10h1v1h-1z M1 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M13 11h1v1h-1z M14 11h1v1h-1z M15 11h1v1h-1z M16 11h1v1h-1z M20 11h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M18 12h1v1h-1z M19 12h1v1h-1z M13 13h1v1h-1z M16 13h1v1h-1z M17 13h1v1h-1z M19 13h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M15 14h1v1h-1z M16 14h1v1h-1z M17 14h1v1h-1z M20 14h1v1h-1z M8 15h1v1h-1z M9 15h1v1h-1z M10 15h1v1h-1z M11 15h1v1h-1z M12 15h1v1h-1z M14 15h1v1h-1z M20 15h1v1h-1z M8 16h1v1h-1z M10 16h1v1h-1z M11 16h1v1h-1z M12 16h1v1h-1z M18 16h1v1h-1z M19 16h1v1h-1z M20 16h1v1h-1z M9 17h1v1h-1z M10 17h1v1h-1z M12 17h1v1h-1z M13 17h1v1h-1z M14 17h1v1h-1z M15 17h1v1h-1z M18 17h1v1h-1z M20 17h1v1h-1z M8 18h1v1h-1z M11 18h1v1h-1z M12 18h1v1h-1z M16 18h1v1h-1z M17 18h1v1h-1z M19 18h1v1h-1z M20 18h1v1h-1z M8 19h1v1h-1z M10 19h1v1h-1z M13 19h1v1h-1z M14 19h1v1h-1z M15 19h1v1h-1z M16 19h1v1h-1z M18 19h1v1h-1z M19 19h1v1h-1z M11 20h1v1h-1z M15 20h1v1h-1z M18 20h1v1h-1z M19 20h1v1h-1z"/><path d="M0 0h7v7h-7z M1 1v5h5v-5z" fill-rule="evenodd"/><rect x="2" y="2" width="3" height="3"/><path d="M14 0h7v7h-7z M15 1v5h5v-5z" fill-rule="evenodd"/><rect x="16" y="2" width="3" height="3"/><path d="M0 14h7v7h-7z M1 15v5h5v-5z" fill-rule="evenodd"/><rect x="2" y="16" width="3" height="3"/></svg><span>Validação<b>${validationCode(status.aluno.email)}</b></span></div>
               <header class="cert-head">
-                <img src="../assets/siesp-logo-neon.png" alt="">
+                <img src="../assets/brand/siesp-emblema.png" alt="">
                 <span><strong>SIESP Cursos</strong><small>Sistema Integrado de Ensino e Suporte Profissional</small></span>
               </header>
               <div class="cert-title"><span>Certificado</span><em>de Conclusão</em></div>
@@ -50,9 +50,9 @@ export function walletHTML(status) {
   const code = validationCode(status.aluno.email);
   return `
     <div class="wallet print-area">
-      <img class="wallet-watermark" src="../assets/siesp-logo-neon.png" alt="">
+      <img class="wallet-watermark" src="../assets/brand/siesp-emblema.png" alt="">
       <div class="wallet-top">
-        <span class="wallet-brand"><img src="../assets/siesp-logo-neon.png" alt=""><span>SIESP<small>Carteirinha profissional</small></span></span>
+        <span class="wallet-brand"><img src="../assets/brand/siesp-emblema.png" alt=""><span>SIESP<small>Carteirinha profissional</small></span></span>
         <span class="wallet-chip" aria-hidden="true"></span>
       </div>
       <div class="wallet-main">

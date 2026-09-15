@@ -1,4 +1,4 @@
-import { store, toast } from '../app.js?v=28';
+import { store, toast } from '../app.js?v=29';
 
 const courses = {
   empilhadeira: { name: 'Operador de Empilhadeira', image: 'course-empilhadeira-neon.png', open: true },

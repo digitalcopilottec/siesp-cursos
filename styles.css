@@ -400,6 +400,33 @@ h3 {
   object-fit: cover;
 }
 
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 44px;
+  filter: drop-shadow(0 0 14px rgba(196, 242, 92, 0.12));
+}
+
+.brand-logo.is-full {
+  height: 96px;
+}
+
+.site-header .brand-logo {
+  height: 40px;
+}
+
+.brand-tag {
+  padding: 3px 8px;
+  border: 1px solid var(--line-lime);
+  border-radius: 999px;
+  background: var(--lime-soft);
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .brand-word {
   display: grid;
   gap: 4px;
@@ -1352,7 +1379,7 @@ h3 {
   width: 42cqi;
   transform: translate(-50%, -46%);
   opacity: 0.06;
-  filter: grayscale(1) sepia(1) saturate(2);
+  filter: grayscale(1) brightness(0.4) sepia(1);
   pointer-events: none;
 }
 
@@ -1426,11 +1453,11 @@ h3 {
 }
 
 .cert-head img {
-  width: 5.6cqi;
-  height: 5.6cqi;
+  width: 6.4cqi;
+  height: 6.4cqi;
   border-radius: 50%;
-  background: #05080d;
-  box-shadow: 0 0 0 0.3cqi var(--gold-2);
+  background: #0b0f0c;
+  box-shadow: 0 0 0 0.25cqi var(--gold-2);
 }
 
 .cert-head strong {

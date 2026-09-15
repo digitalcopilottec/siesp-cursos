@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#05080d">
   <title>Painel do Aluno | SIESP Cursos</title>
-  <link rel="icon" href="../assets/siesp-logo-neon.png">
+  <link rel="icon" href="../assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=28">
+  <link rel="stylesheet" href="../styles.css?v=29">
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Navegação do aluno">
       <a class="brand" href="../index.html">
-        <span class="brand-mark"><img src="../assets/siesp-logo-neon.png" alt=""></span>
-        <span class="brand-word">SIESP<small>ALUNO</small></span>
+        <img class="brand-logo" src="../assets/brand/siesp-logo.png" alt="SIESP Cursos" width="640" height="236"><span class="brand-tag">Aluno</span>
       </a>
 
       <div>
@@ -175,11 +174,11 @@
     </main>
   </div>
 
-  <script src="curso-dados.js?v=28"></script>
-  <script type="module" src="../app.js?v=28"></script>
+  <script src="curso-dados.js?v=29"></script>
+  <script type="module" src="../app.js?v=29"></script>
   <script type="module">
-    import { courseStatus, store, toast, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=28';
-    import { mountDocuments } from './documentos.js?v=28';
+    import { courseStatus, store, toast, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=29';
+    import { mountDocuments } from './documentos.js?v=29';
 
     function render() {
       const st = courseStatus();
