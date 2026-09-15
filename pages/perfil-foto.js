@@ -1,7 +1,7 @@
 // Foto de perfil do aluno: carregar da galeria, tirar com a câmera, ajustar
 // (zoom e posição dentro do círculo) e salvar. A imagem final é um JPEG
 // quadrado de 512px guardado junto com os dados do aluno no navegador.
-import { store, toast, courseStatus } from '../app.js?v=32';
+import { store, toast, courseStatus } from '../app.js?v=36';
 
 const OUTPUT = 512;
 const STAGE = 300;

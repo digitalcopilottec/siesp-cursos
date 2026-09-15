@@ -1,6 +1,6 @@
 // Certificado e carteirinha: montados com os dados do aluno e liberados só
 // quando as aulas estão concluídas e a prova foi aprovada.
-import { courseStatus, store, toast, alunoFoto, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=32';
+import { courseStatus, store, toast, alunoFoto, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=36';
 
 function validationCode(email) {
   let hash = 0;

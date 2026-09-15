@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=32">
+  <link rel="stylesheet" href="../styles.css?v=36">
 </head>
 <body>
   <header class="simple-header">
@@ -101,11 +101,11 @@
     <aside class="summary">
       <div class="card reveal">
         <div class="summary-course">
-          <img src="../assets/course-empilhadeira-neon.png" alt="">
+          <img src="../assets/course-empilhadeira-neon.png" alt="" data-co-cover>
           <div>
-            <span class="pill lime">NR-11</span>
-            <h3 style="margin-top:8px">Operador de Empilhadeira</h3>
-            <p class="muted">40h · 9 aulas · acesso online</p>
+            <span class="pill lime" data-co-nr>NR-11</span>
+            <h3 style="margin-top:8px" data-co-title>Operador de Empilhadeira</h3>
+            <p class="muted" data-co-meta>40h · 9 aulas · acesso online</p>
           </div>
         </div>
 
@@ -122,7 +122,8 @@
         </div>
 
         <div class="summary-lines">
-          <div><span>Curso</span><span>R$ 197,00</span></div>
+          <div><span>Curso</span><span data-co-full>R$ 197,00</span></div>
+          <div data-promo-row hidden><span>Preço promocional</span><span data-co-promo style="color:var(--ok)">− R$ 0,00</span></div>
           <div data-discount-row hidden><span>Desconto</span><span data-discount style="color:var(--ok)">− R$ 0,00</span></div>
           <div class="total"><span>Total</span><span data-total>R$ 197,00</span></div>
         </div>
@@ -135,21 +136,44 @@
     </aside>
   </main>
 
-  <script type="module" src="../app.js?v=32"></script>
+  <script type="module" src="../app.js?v=36"></script>
   <script type="module">
-    import { store, toast } from '../app.js?v=32';
+    import { store, toast } from '../app.js?v=36';
+    import { loadCatalog, findCourse, coursePrice, applyCoupon, registerCouponUse, mediaURL } from '../catalogo.js?v=36';
 
-    const PRICE = 197;
+    // Curso e preço vêm do catálogo do painel administrativo.
+    const catalog = loadCatalog();
+    const params = new URLSearchParams(location.search);
+    const course = findCourse(params.get('curso'), catalog) || catalog.cursos.find((c) => c.status === 'aberto') || catalog.cursos[0];
+    const price = coursePrice(course);
+    const PRICE = price.final;
     let discount = 0;
+    let coupon = null;
     const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const form = document.querySelector('#checkout');
 
+    document.title = `Checkout · ${course.titulo} | SIESP Cursos`;
+    document.querySelector('[data-co-title]').textContent = course.titulo;
+    document.querySelector('[data-co-nr]').textContent = course.nr || 'Curso online';
+    document.querySelector('[data-co-meta]').textContent = [course.cargaHoraria && `${course.cargaHoraria}h`, course.aulas.length && `${course.aulas.length} aulas`, 'acesso online'].filter(Boolean).join(' · ');
+    mediaURL(course.capa, '../').then((url) => url && (document.querySelector('[data-co-cover]').src = url));
+    document.querySelector('[data-co-full]').textContent = brl(price.cheio);
+    document.querySelector('[data-promo-row]').hidden = !price.promo;
+    document.querySelector('[data-co-promo]').textContent = `− ${brl(price.cheio - price.final)}`;
+
+    if (course.status !== 'aberto') {
+      const submit = document.querySelector('[data-submit]');
+      submit.disabled = true;
+      submit.textContent = 'Matrículas ainda não abertas';
+      toast('Este curso ainda não está com matrícula aberta.');
+    }
+
     function totals() {
-      const total = PRICE - discount;
+      const total = Math.max(0, PRICE - discount);
       document.querySelector('[data-total]').textContent = brl(total);
       document.querySelector('[data-discount]').textContent = `− ${brl(discount)}`;
       document.querySelector('[data-discount-row]').hidden = !discount;
-      document.querySelector('[data-submit]').textContent = `Confirmar matrícula · ${brl(total)}`;
+      if (course.status === 'aberto') document.querySelector('[data-submit]').textContent = `Confirmar matrícula · ${brl(total)}`;
       document.querySelector('[data-parcelas]').innerHTML = [1, 2, 3, 4, 5, 6]
         .map((n) => `<option value="${n}">${n}x de ${brl(total / n)} sem juros</option>`)
         .join('');
@@ -189,13 +213,16 @@
     });
 
     document.querySelector('[data-apply-coupon]').addEventListener('click', () => {
-      const code = document.querySelector('[data-coupon]').value.trim().toUpperCase();
-      if (code === 'SIESP10') {
-        discount = Math.round(PRICE * 0.1 * 100) / 100;
-        toast('Cupom aplicado: 10% de desconto.');
+      const code = document.querySelector('[data-coupon]').value;
+      const result = applyCoupon(code, course.id, loadCatalog());
+      if (result.ok) {
+        discount = result.desconto;
+        coupon = result.promo.codigo;
+        toast(`Cupom ${coupon} aplicado: ${result.promo.tipo === 'percent' ? `${result.promo.valor}%` : brl(result.promo.valor)} de desconto.`);
       } else {
         discount = 0;
-        toast(code ? 'Cupom inválido. Na demo, use SIESP10.' : 'Digite um cupom.');
+        coupon = null;
+        toast(result.motivo);
       }
       totals();
     });
@@ -226,11 +253,15 @@
         aluno: { nome: form.nome.value.trim(), email: form.email.value.trim(), cpf: form.cpf.value },
         compraEm: new Date().toISOString(),
         pagamento: form.pagamento.value,
+        cursoComprado: course.id,
+        valorPago: Math.max(0, PRICE - discount),
+        cupom: coupon,
       });
+      if (coupon) registerCouponUse(coupon);
       setTimeout(() => {
         document.querySelectorAll('.stepper span').forEach((s) => s.classList.add('is-active'));
         toast('Matrícula confirmada! Crie sua senha para acessar.');
-        setTimeout(() => (location.href = 'portal.html?curso=empilhadeira&acao=cadastro'), 900);
+        setTimeout(() => (location.href = `portal.html?curso=${encodeURIComponent(course.id)}&acao=cadastro`), 900);
       }, 1000);
     });
   </script>

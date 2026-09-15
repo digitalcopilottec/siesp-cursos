@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=32">
+  <link rel="stylesheet" href="../styles.css?v=36">
 </head>
 <body>
   <div class="app">
@@ -23,15 +23,18 @@
         <nav class="side-nav">
           <a class="is-active" href="#visao"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Dashboard</a>
           <a href="#vendas"><svg viewBox="0 0 24 24"><path d="M6 6h15l-2 8H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Vendas</a>
-          <a href="#produtos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg>Produtos</a>
+          <a href="#cursos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg>Cursos</a>
+          <a href="#promocoes"><svg viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>Promoções</a>
+          <a href="#precos"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Preços</a>
           <a href="#afiliados"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c-.6-2.4-2-4-4-4.8"/></svg>Afiliados</a>
         </nav>
       </div>
 
       <div class="side-card">
         <span class="pill gold">Demonstração</span>
-        <strong>Dados fictícios</strong>
-        <p>Os números desta tela ilustram o painel e não são vendas reais.</p>
+        <strong>Dados neste navegador</strong>
+        <p>Vendas são fictícias. Cursos, preços e promoções que você criar ficam salvos aqui.</p>
+        <button class="btn btn-sm btn-block" type="button" data-reset-catalog style="margin-top:12px">Restaurar catálogo</button>
       </div>
 
       <div class="side-user">
@@ -43,7 +46,8 @@
     <nav class="tabbar" aria-label="Navegação rápida">
       <a href="#visao" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Dashboard</span></a>
       <a href="#vendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-2 8H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Vendas</span></a>
-      <a href="#produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg><span>Produtos</span></a>
+      <a href="#cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg><span>Cursos</span></a>
+      <a href="#promocoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span>Promoções</span></a>
       <a href="#afiliados"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7"/></svg><span>Afiliados</span></a>
     </nav>
 
@@ -104,14 +108,49 @@
         </section>
       </div>
 
-      <section class="card reveal" id="produtos" style="margin-bottom:18px">
-        <div class="panel-head"><h2>Produtos</h2><span>Venda direta e afiliados</span></div>
+      <section class="card reveal" id="cursos" style="margin-bottom:18px">
+        <div class="panel-head admin-head">
+          <div><h2>Cursos</h2><span data-course-count>—</span></div>
+          <div class="admin-tools">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" placeholder="Buscar curso" aria-label="Buscar curso" data-course-search>
+            </label>
+            <select class="input select-sm" aria-label="Filtrar por status" data-course-filter>
+              <option value="">Todos os status</option>
+              <option value="aberto">Matrícula aberta</option>
+              <option value="breve">Em breve</option>
+              <option value="rascunho">Rascunho</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="button" data-new-course>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo curso
+            </button>
+          </div>
+        </div>
         <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>Curso</th><th>Status</th><th class="num">Preço</th><th class="num">Comissão</th><th class="num">Vendas</th><th class="num">Receita</th></tr></thead>
-            <tbody data-products></tbody>
+          <table class="table admin-table">
+            <thead><tr><th>Curso</th><th>Status</th><th class="num">Preço</th><th class="num">Aulas</th><th class="num">Materiais</th><th>Atualizado</th><th class="num">Ações</th></tr></thead>
+            <tbody data-course-rows></tbody>
           </table>
         </div>
+        <p class="empty-state" data-course-empty hidden>Nenhum curso encontrado.</p>
+      </section>
+
+      <section class="card reveal" id="promocoes" style="margin-bottom:18px">
+        <div class="panel-head admin-head">
+          <div><h2>Promoções e cupons</h2><span data-promo-count>—</span></div>
+          <button class="btn btn-primary btn-sm" type="button" data-new-promo>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova promoção
+          </button>
+        </div>
+        <div class="promo-grid" data-promo-grid></div>
+        <p class="empty-state" data-promo-empty hidden>Nenhuma promoção criada ainda.</p>
+      </section>
+
+      <section class="card reveal" id="precos" style="margin-bottom:18px">
+        <div class="panel-head"><h2>Histórico de preços</h2><span>Últimas alterações</span></div>
+        <div class="list-rows" data-price-history></div>
+        <p class="empty-state" data-price-empty>Nenhuma alteração de preço registrada.</p>
       </section>
 
       <div class="grid-2 even">
@@ -128,7 +167,8 @@
     </main>
   </div>
 
-  <script type="module" src="../app.js?v=32"></script>
-  <script type="module" src="negocios.js?v=32"></script>
+  <script type="module" src="../app.js?v=36"></script>
+  <script type="module" src="negocios.js?v=36"></script>
+  <script type="module" src="admin.js?v=36"></script>
 </body>
 </html>

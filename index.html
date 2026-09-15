@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -109,7 +109,7 @@
           </div>
         </div>
 
-        <div class="course-grid reveal" data-stagger>
+        <div class="course-grid reveal" data-stagger data-catalog-grid>
           <article class="card hover course-card" data-status="aberto">
             <div class="course-media">
               <img src="assets/course-empilhadeira-neon.png" alt="" loading="lazy">
@@ -362,7 +362,7 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=32"></script>
+  <script type="module" src="app.js?v=36"></script>
   <script type="module">
     // Vídeo do hero: botão de pausa e respeito a "reduzir movimento".
     const video = document.querySelector('[data-hero-video]');
@@ -381,13 +381,49 @@
 
     document.getElementById('ano').textContent = new Date().getFullYear();
 
+    // Catálogo: cursos, preços e status vêm do painel administrativo.
+    const { loadCatalog, coursePrice, mediaURL, brl } = await import('./catalogo.js?v=36');
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const grid = document.querySelector('[data-catalog-grid]');
+    const cursos = loadCatalog().cursos.filter((c) => c.status !== 'rascunho');
+    grid.innerHTML = cursos
+      .map((c) => {
+        const price = coursePrice(c);
+        const aberto = c.status === 'aberto';
+        const meta = [c.cargaHoraria && `${c.cargaHoraria}h`, c.aulas.length && `${c.aulas.length} aulas`, c.nr].filter(Boolean);
+        return `<article class="card hover course-card" data-status="${aberto ? 'aberto' : 'breve'}" style="opacity:1">
+          <div class="course-media">
+            <img data-cover="${esc(c.id)}" alt="" loading="lazy">
+            <span class="pill ${aberto ? 'lime live-dot' : 'gold'}">${aberto ? 'Matrícula aberta' : 'Em breve'}</span>
+            ${price.promo ? `<span class="pill promo-badge">-${price.off}%</span>` : ''}
+          </div>
+          <div class="course-body">
+            <h3>${esc(c.titulo)}</h3>
+            <div class="course-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join('')}</div>
+            <p>${esc(c.descricao)}</p>
+            <div class="course-foot">
+              <div class="price"><small>${price.promo ? `de <s>${brl(price.cheio, 0)}</s> por` : aberto ? 'à vista' : 'previsto'}</small><strong>${brl(price.final, price.final % 1 ? 2 : 0)}</strong></div>
+              ${
+                aberto
+                  ? `<a class="btn btn-primary btn-sm" href="pages/checkout.html?curso=${encodeURIComponent(c.id)}">Matricular</a>`
+                  : `<a class="btn btn-sm" href="pages/portal.html?curso=${encodeURIComponent(c.id)}&acao=cadastro">Avise-me</a>`
+              }
+            </div>
+          </div>
+        </article>`;
+      })
+      .join('');
+    grid.querySelectorAll('[data-cover]').forEach(async (img) => {
+      const c = cursos.find((x) => x.id === img.dataset.cover);
+      img.src = (await mediaURL(c.capa)) || 'assets/brand/siesp-emblema.png';
+    });
+
     const buttons = document.querySelectorAll('[data-filter]');
-    const cards = document.querySelectorAll('.course-card');
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         buttons.forEach((b) => b.classList.toggle('is-active', b === button));
         const filter = button.dataset.filter;
-        cards.forEach((card) => {
+        document.querySelectorAll('.course-card').forEach((card) => {
           card.hidden = filter !== 'todos' && card.dataset.status !== filter;
           card.style.opacity = 1;
         });

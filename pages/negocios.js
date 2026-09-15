@@ -83,24 +83,6 @@ function renderKPIs(current, previous) {
   $('[data-mix="cartao"]').textContent = `${num(card)} vendas`;
   $('[data-mix="boleto"]').textContent = `${num(sales - pix - card)} vendas`;
 
-  // Produtos: só o curso de empilhadeira está com matrícula aberta.
-  const products = [
-    ['Operador de Empilhadeira', 'course-empilhadeira-neon.png', true, 197, 35],
-    ['Segurança do Trabalho e NR-35', 'course-seguranca-nr35-neon.png', false, 187, 30],
-    ['Eletricista Predial e Industrial', 'course-eletricista-neon.png', false, 227, 30],
-    ['Máquinas Pesadas', 'course-maquinas-neon.png', false, 247, 30],
-  ];
-  $('[data-products]').innerHTML = products
-    .map(([name, img, open, price, commission]) => `<tr>
-      <td data-label="Curso"><span class="cell-title"><img src="../assets/${img}" alt="">${name}</span></td>
-      <td data-label="Status"><span class="pill ${open ? 'ok' : 'gold'}">${open ? 'Ativo' : 'Em breve'}</span></td>
-      <td class="num" data-label="Preço">${brl(price)}</td>
-      <td class="num" data-label="Comissão">${commission}%</td>
-      <td class="num" data-label="Vendas">${open ? num(sales) : '—'}</td>
-      <td class="num" data-label="Receita"><strong>${open ? brl(revenue) : '—'}</strong></td>
-    </tr>`)
-    .join('');
-
   // Afiliados: parte das vendas repartida entre parceiros.
   const affRand = seeded(period * 7);
   let remaining = Math.round(sales * 0.45);

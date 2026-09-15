@@ -1,20 +1,15 @@
-import { store, toast } from '../app.js?v=32';
+import { store, toast } from '../app.js?v=36';
+import { loadCatalog, findCourse, mediaURL } from '../catalogo.js?v=36';
 
-const courses = {
-  empilhadeira: { name: 'Operador de Empilhadeira', image: 'course-empilhadeira-neon.png', open: true },
-  maquinas: { name: 'Máquinas Pesadas', image: 'course-maquinas-neon.png' },
-  'day-trade': { name: 'Day Trade', image: 'course-daytrade-neon.png' },
-  eletricista: { name: 'Eletricista Predial e Industrial', image: 'course-eletricista-neon.png' },
-  soldador: { name: 'Soldador Profissional', image: 'course-soldador-neon.png' },
-  'seguranca-nr35': { name: 'Segurança do Trabalho e NR-35', image: 'course-seguranca-nr35-neon.png' },
-};
-
+// Cursos vêm do catálogo do painel administrativo.
 const params = new URLSearchParams(location.search);
-const course = courses[params.get('curso')] || courses.empilhadeira;
+const catalog = loadCatalog();
+const course = findCourse(params.get('curso'), catalog) || catalog.cursos.find((c) => c.status === 'aberto') || catalog.cursos[0];
+const open = course.status === 'aberto';
 
-document.querySelector('#courseName').textContent = course.name;
-document.querySelector('#courseImage').src = `../assets/${course.image}`;
-document.querySelector('#courseNote').textContent = course.open
+document.querySelector('#courseName').textContent = course.titulo;
+mediaURL(course.capa, '../').then((url) => url && (document.querySelector('#courseImage').src = url));
+document.querySelector('#courseNote').textContent = open
   ? 'Acesso liberado após o cadastro.'
   : 'Crie sua conta para ser avisado quando as matrículas abrirem.';
 
