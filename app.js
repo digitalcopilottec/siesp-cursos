@@ -45,6 +45,16 @@ export function courseStatus() {
   };
 }
 
+// Foto do aluno: a enviada por ele, a da aluna demo ou um avatar com as iniciais.
+export function alunoFoto(aluno, prefix = '../') {
+  if (aluno?.foto) return aluno.foto;
+  const nome = (aluno?.nome || 'Aluno').trim();
+  if (nome === 'Maria Souza') return `${prefix}assets/student-profile-demo.png`;
+  const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2a1f"/><stop offset="1" stop-color="#0a100c"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><text x="60" y="74" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="44" font-weight="800" fill="#c4f25c">${iniciais}</text></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 /* ---------- Toast ---------- */
 
 export function toast(message) {

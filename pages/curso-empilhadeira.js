@@ -1,5 +1,5 @@
-import { store, toast, courseStatus, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=29';
-import { mountDocuments } from './documentos.js?v=29';
+import { store, toast, courseStatus, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=32';
+import { mountDocuments } from './documentos.js?v=32';
 
 const aulas = window.SIESP_AULAS;
 const $ = (sel) => document.querySelector(sel);

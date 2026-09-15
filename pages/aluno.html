@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=29">
+  <link rel="stylesheet" href="../styles.css?v=32">
 </head>
 <body>
   <div class="app">
@@ -45,7 +45,7 @@
       </div>
 
       <div class="side-user">
-        <img src="../assets/student-profile-demo.png" alt="">
+        <img src="../assets/student-profile-demo.png" alt="" data-aluno-foto>
         <div><strong data-aluno-nome>Maria Souza</strong><span data-aluno-email>aluno@siesp.com</span></div>
       </div>
     </aside>
@@ -163,6 +163,25 @@
 
         <section class="card reveal" id="dados">
           <div class="panel-head"><h2>Meus dados</h2><span>Cadastro</span></div>
+          <div class="profile-photo">
+            <button class="profile-avatar" type="button" data-photo-upload aria-label="Trocar foto de perfil">
+              <img src="../assets/student-profile-demo.png" alt="Sua foto de perfil" data-aluno-foto>
+              <span class="profile-avatar-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+            </button>
+            <div class="profile-photo-body">
+              <strong>Foto de perfil</strong>
+              <p class="muted">Aparece no seu painel e na carteirinha profissional. Use uma foto de rosto, com boa luz.</p>
+              <div class="profile-photo-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-photo-camera>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar foto
+                </button>
+                <button class="btn btn-sm" type="button" data-photo-upload>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Carregar foto
+                </button>
+                <button class="btn btn-ghost btn-sm" type="button" data-photo-remove hidden>Remover</button>
+              </div>
+            </div>
+          </div>
           <div class="list-rows">
             <div><span class="muted">Nome</span><strong data-aluno-nome>Maria Souza</strong></div>
             <div><span class="muted">E-mail</span><strong data-aluno-email>aluno@siesp.com</strong></div>
@@ -174,11 +193,12 @@
     </main>
   </div>
 
-  <script src="curso-dados.js?v=29"></script>
-  <script type="module" src="../app.js?v=29"></script>
+  <script src="curso-dados.js?v=32"></script>
+  <script type="module" src="../app.js?v=32"></script>
   <script type="module">
-    import { courseStatus, store, toast, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=29';
-    import { mountDocuments } from './documentos.js?v=29';
+    import { courseStatus, store, toast, alunoFoto, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=32';
+    import { mountDocuments } from './documentos.js?v=32';
+    import { mountProfilePhoto } from './perfil-foto.js?v=32';
 
     function render() {
       const st = courseStatus();
@@ -191,6 +211,8 @@
       set('[data-aluno-cpf]', aluno.cpf || '—');
       set('[data-aluno-tel]', aluno.telefone || '—');
       set('[data-aluno-primeiro]', aluno.nome.split(' ')[0]);
+      document.querySelectorAll('[data-aluno-foto]').forEach((img) => (img.src = alunoFoto(aluno)));
+      document.querySelectorAll('[data-photo-remove]').forEach((b) => (b.hidden = !aluno.foto));
 
       const h = new Date().getHours();
       set('[data-greeting]', h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite');
@@ -235,6 +257,7 @@
     }
 
     render();
+    mountProfilePhoto(document.querySelector('#dados'), { changed: render });
 
     document.querySelector('[data-reset]').addEventListener('click', () => {
       const { aluno } = store.read();

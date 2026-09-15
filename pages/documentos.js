@@ -1,6 +1,6 @@
 // Certificado e carteirinha: montados com os dados do aluno e liberados só
 // quando as aulas estão concluídas e a prova foi aprovada.
-import { courseStatus, store, toast, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=29';
+import { courseStatus, store, toast, alunoFoto, NOTA_MINIMA, TOTAL_AULAS } from '../app.js?v=32';
 
 function validationCode(email) {
   let hash = 0;
@@ -56,7 +56,7 @@ export function walletHTML(status) {
         <span class="wallet-chip" aria-hidden="true"></span>
       </div>
       <div class="wallet-main">
-        <div class="wallet-photo"><img src="../assets/student-profile-demo.png" alt=""></div>
+        <div class="wallet-photo"><img src="${alunoFoto(status.aluno)}" alt=""></div>
         <dl class="wallet-fields">
           <div class="full"><dt>Nome</dt><dd>${escapeHTML(status.aluno.nome)}</dd></div>
           <div class="full"><dt>Qualificação</dt><dd>Operador de Empilhadeira</dd></div>
