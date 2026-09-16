@@ -3,79 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIESP | Gerenciar Negocios</title>
+  <meta name="theme-color" content="#05080d">
+  <title>Painel de Negócios | SIESP Cursos</title>
+  <link rel="icon" href="../assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
-<body class="app-body">
-  <main class="app-shell">
-    <aside class="sidebar">
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação do painel">
       <a class="brand" href="../index.html">
-        <span class="brand-mark">S</span>
-        <span><strong>SIESP</strong><small>NEGOCIOS</small></span>
+        <img class="brand-logo" src="../assets/brand/siesp-logo.png" alt="SIESP Cursos" width="640" height="236"><span class="brand-tag">Negócios</span>
       </a>
-      <nav>
-        <a class="active" href="#dashboard">Dashboard</a>
-        <a href="#produtos">Produtos</a>
-        <a href="#afiliados">Afiliados</a>
-        <a href="#vendas">Vendas</a>
-        <a href="#relatorios">Relatorios</a>
-      </nav>
-    </aside>
 
-    <section class="app-main">
-      <div class="app-heading">
-        <div>
-          <p class="kicker">CRM de cursos e afiliados</p>
-          <h1>Gerenciar meus negocios</h1>
-        </div>
-        <a class="btn-primary" href="../index.html#cursos">Ver pagina de vendas</a>
+      <div>
+        <p class="side-label">Visão geral</p>
+        <nav class="side-nav">
+          <a class="is-active" href="#visao"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Dashboard</a>
+          <a href="#vendas"><svg viewBox="0 0 24 24"><path d="M6 6h15l-2 8H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Vendas</a>
+          <a href="#cursos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg>Cursos</a>
+          <a href="#promocoes"><svg viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>Promoções</a>
+          <a href="#cakto"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Cakto</a>
+          <a href="#precos"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Preços</a>
+          <a href="#afiliados"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c-.6-2.4-2-4-4-4.8"/></svg>Afiliados</a>
+        </nav>
       </div>
 
-      <section class="dashboard-grid">
-        <article class="metric"><span>Receita bruta</span><strong>R$ 18.740</strong><small>+18% este mes</small></article>
-        <article class="metric"><span>Vendas</span><strong>126</strong><small>34 pix | 72 cartao</small></article>
-        <article class="metric"><span>Afiliados</span><strong>34</strong><small>12 ativos hoje</small></article>
-        <article class="metric"><span>Conversao</span><strong>7,8%</strong><small>checkout</small></article>
-      </section>
+      <div class="side-card">
+        <span class="pill gold">Demonstração</span>
+        <strong>Dados neste navegador</strong>
+        <p>Vendas são fictícias. Cursos, preços e promoções que você criar ficam salvos aqui.</p>
+        <button class="btn btn-sm btn-block" type="button" data-reset-catalog style="margin-top:12px">Restaurar catálogo</button>
+      </div>
 
-      <section class="business-layout">
-        <article class="panel sales-chart" id="vendas">
-          <div class="panel-title"><h2>Vendas dos ultimos dias</h2><span>Atualizado em tempo real</span></div>
-          <div class="bars">
-            <span style="height:42%"></span><span style="height:66%"></span><span style="height:52%"></span><span style="height:78%"></span><span style="height:64%"></span><span style="height:88%"></span><span style="height:72%"></span>
+      <div class="side-user">
+        <span class="avatar">AD</span>
+        <div><strong>Administrador</strong><span>SIESP Cursos</span></div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+    <nav class="tabbar" aria-label="Navegação rápida">
+      <a href="#visao" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Dashboard</span></a>
+      <a href="#vendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-2 8H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Vendas</span></a>
+      <a href="#cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg><span>Cursos</span></a>
+      <a href="#promocoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span>Promoções</span></a>
+      <a href="#afiliados"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7"/></svg><span>Afiliados</span></a>
+    </nav>
+
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <p class="crumbs">Negócios / <strong>Dashboard</strong></p>
+        </div>
+        <div class="topbar-actions">
+          <div class="segmented" role="group" aria-label="Período">
+            <button type="button" data-period="7" aria-pressed="false">7d</button>
+            <button type="button" data-period="30" aria-pressed="true">30d</button>
+            <button type="button" data-period="90" aria-pressed="false">90d</button>
           </div>
-        </article>
-        <article class="panel">
-          <div class="panel-title"><h2>Funil</h2><span>Pagina ate compra</span></div>
-          <ul class="funnel-list">
-            <li><strong>4.820</strong><span>visitas</span></li>
-            <li><strong>912</strong><span>cliques em comprar</span></li>
-            <li><strong>126</strong><span>compras</span></li>
-          </ul>
-        </article>
-      </section>
+          <a class="btn btn-sm" href="../index.html#cursos"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Página de vendas</span></a>
+        </div>
+      </header>
 
-      <section class="panel" id="produtos">
-        <div class="panel-title"><h2>Produtos</h2><span>Venda direta e afiliados</span></div>
-        <div class="product-table">
-          <article><strong>Operador de Empilhadeira</strong><span>R$ 197,00</span><span>35% afiliado</span><button>Editar</button></article>
-          <article><strong>Maquinas Pesadas</strong><span>R$ 247,00</span><span>30% afiliado</span><button>Editar</button></article>
-          <article><strong>Day Trade</strong><span>R$ 297,00</span><span>40% afiliado</span><button>Editar</button></article>
+      <section id="visao">
+        <div class="demo-banner reveal"><strong>Ambiente de demonstração</strong> · valores gerados para ilustrar o painel.</div>
+
+        <div class="page-head reveal">
+          <div>
+            <p class="eyebrow">CRM de cursos e afiliados</p>
+            <h1>Seus <span class="serif">negócios</span> em tempo real.</h1>
+          </div>
+        </div>
+
+        <div class="kpi-grid reveal" data-stagger>
+          <article class="card kpi"><span>Receita</span><strong data-kpi="receita">—</strong><small class="up" data-kpi="receita-delta"></small><svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" data-spark="receita"></svg></article>
+          <article class="card kpi"><span>Vendas</span><strong data-kpi="vendas">—</strong><small data-kpi="vendas-info"></small><svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" data-spark="vendas"></svg></article>
+          <article class="card kpi"><span>Ticket médio</span><strong data-kpi="ticket">—</strong><small>por matrícula</small></article>
+          <article class="card kpi"><span>Conversão</span><strong data-kpi="conversao">—</strong><small>visita → compra</small></article>
         </div>
       </section>
 
-      <section class="panel" id="afiliados">
-        <div class="panel-title"><h2>Afiliados em destaque</h2><span>Comissao e desempenho</span></div>
-        <div class="affiliate-list">
-          <article><strong>Braga Treinamentos</strong><span>42 vendas</span><small>R$ 2.895 em comissao</small></article>
-          <article><strong>Logistica Pro</strong><span>31 vendas</span><small>R$ 2.136 em comissao</small></article>
-          <article><strong>Mercado Cursos</strong><span>18 vendas</span><small>R$ 1.240 em comissao</small></article>
+      <div class="grid-2">
+        <section class="card reveal" id="vendas">
+          <div class="panel-head">
+            <h2>Receita por dia</h2>
+            <span data-chart-label>Últimos 30 dias</span>
+          </div>
+          <div class="chart" data-chart>
+            <svg data-chart-svg role="img" aria-label="Gráfico de receita diária"></svg>
+            <div class="chart-tip" data-tip hidden></div>
+          </div>
+        </section>
+
+        <section class="card reveal">
+          <div class="panel-head"><h2>Funil de vendas</h2><span>Página até compra</span></div>
+          <div class="funnel" data-funnel></div>
+          <div class="list-rows" style="margin-top:22px">
+            <div><span class="muted">Pix</span><strong data-mix="pix">—</strong></div>
+            <div><span class="muted">Cartão</span><strong data-mix="cartao">—</strong></div>
+            <div><span class="muted">Boleto</span><strong data-mix="boleto">—</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card reveal" id="cursos" style="margin-bottom:18px">
+        <div class="panel-head admin-head">
+          <div><h2>Cursos</h2><span data-course-count>—</span></div>
+          <div class="admin-tools">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" placeholder="Buscar curso" aria-label="Buscar curso" data-course-search>
+            </label>
+            <select class="input select-sm" aria-label="Filtrar por status" data-course-filter>
+              <option value="">Todos os status</option>
+              <option value="aberto">Matrícula aberta</option>
+              <option value="breve">Em breve</option>
+              <option value="rascunho">Rascunho</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="button" data-new-course>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo curso
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table admin-table">
+            <thead><tr><th>Curso</th><th>Status</th><th class="num">Preço</th><th class="num">Aulas</th><th class="num">Materiais</th><th>Atualizado</th><th class="num">Ações</th></tr></thead>
+            <tbody data-course-rows></tbody>
+          </table>
+        </div>
+        <p class="empty-state" data-course-empty hidden>Nenhum curso encontrado.</p>
+      </section>
+
+      <section class="card reveal" id="promocoes" style="margin-bottom:18px">
+        <div class="panel-head admin-head">
+          <div><h2>Promoções e cupons</h2><span data-promo-count>—</span></div>
+          <button class="btn btn-primary btn-sm" type="button" data-new-promo>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova promoção
+          </button>
+        </div>
+        <div class="promo-grid" data-promo-grid></div>
+        <p class="empty-state" data-promo-empty hidden>Nenhuma promoção criada ainda.</p>
+      </section>
+
+      <section class="card reveal" id="cakto" data-cakto style="margin-bottom:18px">
+        <div class="panel-head admin-head">
+          <div><h2>Integração Cakto</h2><span>Pagamentos e liberação automática de acesso</span></div>
+          <a class="btn btn-sm" href="https://app.cakto.com.br" target="_blank" rel="noopener">Abrir Cakto
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+        </div>
+
+        <div class="cakto-grid">
+          <div class="cakto-block">
+            <h3>Como funciona</h3>
+            <ol class="cakto-steps">
+              <li>Crie o produto na Cakto e copie o link da oferta (<code>pay.cakto.com.br/…</code>).</li>
+              <li>Edite o curso aqui e cole o link na aba <strong>Preço e publicação</strong>. O botão Matricular passa a abrir a Cakto.</li>
+              <li>Na Cakto, em <strong>Integrações › Webhooks</strong>, cadastre o endereço abaixo com os eventos <em>Compra aprovada</em>, <em>Reembolso</em> e <em>Chargeback</em>.</li>
+              <li>Quando a venda é aprovada, o servidor libera o curso para o e-mail e CPF do comprador.</li>
+            </ol>
+            <div class="list-rows cakto-info">
+              <div><span class="muted">Servidor (Worker)</span><span class="pill" data-cakto-api>—</span></div>
+              <div><span class="muted">URL do webhook</span><code data-cakto-webhook>—</code></div>
+            </div>
+            <p class="cakto-warning" data-cakto-pending hidden></p>
+          </div>
+
+          <div class="cakto-block">
+            <h3>Cursos vinculados</h3>
+            <div class="list-rows" data-cakto-linked></div>
+            <div class="field" style="margin-top:16px">
+              <span>Mapa para o Worker (CAKTO_OFERTAS)</span>
+              <div class="code-box"><code data-cakto-map>{}</code><button class="btn btn-sm" type="button" data-cakto-copy>Copiar</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cakto-block" style="margin-top:18px">
+          <div class="panel-head">
+            <h3>Pedidos recebidos da Cakto</h3>
+            <div class="cakto-status" data-cakto-status></div>
+          </div>
+          <div class="cakto-connect">
+            <label class="field"><span>Token do administrador (ADMIN_TOKEN)</span>
+              <span class="input-wrap"><input type="password" autocomplete="off" data-cakto-token placeholder="Mesmo valor cadastrado no Worker"></span>
+            </label>
+            <button class="btn btn-primary btn-sm" type="button" data-cakto-connect>Conectar e atualizar</button>
+          </div>
+          <div class="list-rows" data-cakto-orders><p class="muted">Conecte com o token para ver os pedidos reais.</p></div>
         </div>
       </section>
-    </section>
-  </main>
+
+      <section class="card reveal" id="precos" style="margin-bottom:18px">
+        <div class="panel-head"><h2>Histórico de preços</h2><span>Últimas alterações</span></div>
+        <div class="list-rows" data-price-history></div>
+        <p class="empty-state" data-price-empty>Nenhuma alteração de preço registrada.</p>
+      </section>
+
+      <div class="grid-2 even">
+        <section class="card reveal" id="afiliados">
+          <div class="panel-head"><h2>Afiliados em destaque</h2><span>Comissão no período</span></div>
+          <div class="list-rows" data-affiliates></div>
+        </section>
+
+        <section class="card reveal">
+          <div class="panel-head"><h2>Últimas vendas</h2><span class="pill ok live-dot">Ao vivo</span></div>
+          <div class="list-rows" data-recent></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../app.js?v=40"></script>
+  <script type="module" src="negocios.js?v=40"></script>
+  <script type="module" src="admin.js?v=40"></script>
 </body>
 </html>

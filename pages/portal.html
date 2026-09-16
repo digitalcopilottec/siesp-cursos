@@ -3,61 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIESP | Portal do Aluno</title>
+  <meta name="theme-color" content="#05080d">
+  <title>Portal do Aluno | SIESP Cursos</title>
+  <link rel="icon" href="../assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
-<body class="site-body portal-body">
-  <main class="portal-page">
-    <section class="portal-hero-panel">
-      <a class="brand logo-image-brand" href="../index.html">
-        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
-        <span><strong>SIESP</strong><small>PORTAL</small></span>
+<body>
+  <main class="auth">
+    <section class="auth-side">
+      <a class="brand" href="../index.html" aria-label="Voltar para a página inicial">
+        <img class="brand-logo" src="../assets/brand/siesp-logo.png" alt="SIESP Cursos" width="640" height="236"><span class="brand-tag">Portal</span>
       </a>
-      <div>
-        <p class="kicker">Acesso do cliente</p>
-        <h1>Entre, cadastre-se e acesse seus cursos.</h1>
-        <p>Use o acesso demo para visualizar o painel do aluno com curso comprado, videoaulas, apostila online, prova, certificado e carteirinha digital.</p>
+
+      <div class="reveal">
+        <p class="eyebrow">Área do aluno</p>
+        <h1>Bem-vindo de volta à sua <span class="serif">formação.</span></h1>
+        <p class="lead">Entre para continuar as aulas, consultar a apostila, fazer a prova e emitir seu certificado e sua carteirinha.</p>
       </div>
-      <div class="portal-course-preview">
-        <img src="../assets/course-empilhadeira-neon.png" alt="Curso selecionado">
+
+      <div class="auth-course reveal">
+        <img id="courseImage" src="../assets/course-empilhadeira-neon.png" alt="">
         <div>
-          <span>Curso selecionado</span>
-          <strong id="portalCourseName">Operador de Empilhadeira</strong>
-          <small>Cadastro obrigatorio antes de liberar o painel do aluno.</small>
+          <span class="pill lime">Curso selecionado</span>
+          <strong id="courseName">Operador de Empilhadeira</strong>
+          <small id="courseNote">Acesso liberado após o cadastro.</small>
         </div>
       </div>
     </section>
 
-    <section class="portal-card">
-      <div class="portal-tabs" role="tablist" aria-label="Entrada no portal">
-        <button class="active" type="button" data-portal-tab="login">Login</button>
-        <button type="button" data-portal-tab="cadastro">Novo cadastro</button>
+    <section class="auth-main">
+      <div class="auth-card reveal">
+        <div class="tabs" role="tablist" aria-label="Acesso ao portal">
+          <button type="button" role="tab" id="tab-login" aria-controls="form-login" aria-selected="true">Entrar</button>
+          <button type="button" role="tab" id="tab-cadastro" aria-controls="form-cadastro" aria-selected="false">Criar conta</button>
+        </div>
+
+        <form class="auth-form" id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h2>Entrar no portal</h2>
+          <p>Use seu e-mail e senha de aluno.</p>
+          <div class="demo-hint">
+            <span>Ambiente de demonstração</span>
+            <button type="button" data-fill-demo>Preencher dados demo</button>
+          </div>
+          <label class="field">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+            <small class="error">Informe um e-mail válido.</small>
+          </label>
+          <label class="field">
+            <span>Senha</span>
+            <span class="input-wrap">
+              <input type="password" name="senha" autocomplete="current-password" placeholder="Sua senha" minlength="6" required>
+              <button type="button" data-toggle-password aria-label="Mostrar senha">Mostrar</button>
+            </span>
+            <small class="error">A senha tem pelo menos 6 caracteres.</small>
+          </label>
+          <label class="checkbox"><input type="checkbox" checked> Manter conectado neste dispositivo</label>
+          <button class="btn btn-primary btn-block" type="submit">Entrar no painel</button>
+        </form>
+
+        <form class="auth-form" id="form-cadastro" role="tabpanel" aria-labelledby="tab-cadastro" novalidate hidden>
+          <h2>Criar sua conta</h2>
+          <p>Comprou pela Cakto? Use o mesmo e-mail e CPF da compra para liberar seu acesso.</p>
+          <label class="field">
+            <span>Nome completo</span>
+            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required minlength="3">
+            <small class="error">Informe seu nome completo.</small>
+          </label>
+          <label class="field">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+            <small class="error">Informe um e-mail válido.</small>
+          </label>
+          <div class="form-grid">
+            <label class="field">
+              <span>CPF</span>
+              <input type="text" name="cpf" inputmode="numeric" placeholder="000.000.000-00" data-mask="cpf" required minlength="14">
+              <small class="error">CPF incompleto.</small>
+            </label>
+            <label class="field">
+              <span>WhatsApp</span>
+              <input type="tel" name="telefone" inputmode="tel" placeholder="(00) 00000-0000" data-mask="tel">
+            </label>
+          </div>
+          <label class="field">
+            <span>Senha</span>
+            <span class="input-wrap">
+              <input type="password" name="senha" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+              <button type="button" data-toggle-password aria-label="Mostrar senha">Mostrar</button>
+            </span>
+            <small class="error">Use pelo menos 6 caracteres.</small>
+          </label>
+          <label class="checkbox"><input type="checkbox" name="termos" required> Li e aceito os termos de uso e a política de privacidade.</label>
+          <button class="btn btn-primary btn-block" type="submit">Criar conta e acessar</button>
+        </form>
       </div>
-
-      <form class="portal-form active" data-portal-panel="login">
-        <h2>Entrar no Portal</h2>
-        <p>Acesso demo liberado para teste visual do painel.</p>
-        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
-        <label>Senha<input type="password" value="123456"></label>
-        <a class="neon-button" href="aluno.html">Entrar no dashboard</a>
-        <button class="dark-button" type="button" data-fill-demo>Usar dados demo</button>
-      </form>
-
-      <form class="portal-form" data-portal-panel="cadastro">
-        <h2>Criar novo cadastro</h2>
-        <p>Ao cadastrar, o aluno sera direcionado ao painel para acompanhar a compra e estudar.</p>
-        <label>Nome completo<input type="text" value="Maria Souza"></label>
-        <label>E-mail<input type="email" value="aluno@siesp.com"></label>
-        <label>CPF<input type="text" value="000.000.000-00"></label>
-        <label>Senha<input type="password" value="123456"></label>
-        <a class="neon-button" href="aluno.html">Cadastrar e acessar</a>
-      </form>
     </section>
   </main>
 
-  <script src="portal.js"></script>
+  <script type="module" src="../app.js?v=40"></script>
+  <script type="module" src="portal.js?v=40"></script>
 </body>
 </html>

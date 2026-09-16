@@ -3,137 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIESP | Dashboard do Cliente</title>
+  <meta name="theme-color" content="#05080d">
+  <title>Painel do Aluno | SIESP Cursos</title>
+  <link rel="icon" href="../assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
-<body class="app-body student-portal-body">
-  <main class="app-shell student-dashboard">
-    <aside class="sidebar portal-sidebar">
-      <a class="brand logo-image-brand" href="../index.html">
-        <img src="../assets/siesp-logo-neon.png" alt="Logo SIESP Cursos">
-        <span><strong>SIESP</strong><small>ALUNO</small></span>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação do aluno">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../assets/brand/siesp-logo.png" alt="SIESP Cursos" width="640" height="236"><span class="brand-tag">Aluno</span>
       </a>
-      <div class="student-profile-mini">
-        <img src="../assets/student-profile-demo.png" alt="Foto de perfil da aluna Maria Souza">
-        <strong>Maria Souza</strong>
-        <span>aluno@siesp.com</span>
+
+      <div>
+        <p class="side-label">Menu</p>
+        <nav class="side-nav">
+          <a class="is-active" href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+          <a href="#cursos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg>Meus cursos<span class="count">1</span></a>
+          <a href="#documentos"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-1.5 8L12 19l4.5 2L15 13"/></svg>Documentos</a>
+          <a href="#pagamentos"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pagamentos</a>
+          <a href="#dados"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meus dados</a>
+        </nav>
       </div>
-      <nav>
-        <a class="active" href="#home">Dashboard</a>
-        <a href="#cursos">Seus Cursos</a>
-        <a href="#perfil">Perfil</a>
-        <a href="#dados">Meus Dados</a>
-        <a href="#pagamentos">Pagamentos</a>
-        <a href="#documentos">Certificado</a>
-      </nav>
+
+      <div>
+        <p class="side-label">Estudar</p>
+        <nav class="side-nav">
+          <a href="curso-empilhadeira.html"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h6"/></svg>Abrir curso</a>
+          <a href="../index.html#cursos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novos cursos</a>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <span class="pill lime">Demo</span>
+        <strong>Ambiente de teste</strong>
+        <p>O progresso fica salvo neste navegador.</p>
+        <button class="btn btn-sm btn-block" type="button" data-reset style="margin-top:12px">Reiniciar demo</button>
+      </div>
+
+      <div class="side-user">
+        <img src="../assets/student-profile-demo.png" alt="" data-aluno-foto>
+        <div><strong data-aluno-nome>Maria Souza</strong><span data-aluno-email>aluno@siesp.com</span></div>
+      </div>
     </aside>
+    <div class="sidebar-scrim"></div>
+    <nav class="tabbar" aria-label="Navegação rápida">
+      <a href="#inicio" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+      <a href="curso-empilhadeira.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5z"/></svg><span>Curso</span></a>
+      <a href="#documentos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-1.5 8L12 19l4.5 2L15 13"/></svg><span>Documentos</span></a>
+      <a href="#pagamentos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Pagamentos</span></a>
+      <a href="#dados"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Perfil</span></a>
+    </nav>
 
-    <section class="app-main portal-main">
-      <div class="app-heading portal-heading" id="home">
-        <div>
-          <p class="kicker">Painel do cliente</p>
-          <h1>Bem-vinda ao seu Portal SIESP</h1>
-          <p>Continue seu curso, acompanhe pagamentos, atualize dados e emita documentos digitais quando concluir a formacao.</p>
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <p class="crumbs">Portal / <strong>Painel do aluno</strong></p>
         </div>
-        <a class="neon-button" href="curso-empilhadeira.html">Continuar aula</a>
+        <div class="topbar-actions">
+          <button class="icon-btn" type="button" aria-label="Notificações" data-notify><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg><span class="badge"></span></button>
+          <a class="btn btn-sm" href="portal.html"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Sair</span></a>
+        </div>
+      </header>
+
+      <section id="inicio">
+        <div class="page-head reveal">
+          <div>
+            <p class="eyebrow" data-greeting>Bom dia</p>
+            <h1>Olá, <span data-aluno-primeiro>Maria</span>. <span class="serif">Vamos continuar?</span></h1>
+            <p class="lead" data-next-step>Continue de onde parou.</p>
+          </div>
+          <a class="btn btn-primary" href="curso-empilhadeira.html">Continuar curso
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="kpi-grid reveal" data-stagger>
+          <article class="card kpi"><span>Progresso</span><strong data-kpi="progresso">0%</strong><small data-kpi="aulas">0 de 9 aulas</small></article>
+          <article class="card kpi"><span>Prova final</span><strong data-kpi="nota">—</strong><small data-kpi="nota-info">Nota mínima 70%</small></article>
+          <article class="card kpi"><span>Certificado</span><strong data-kpi="cert">Bloqueado</strong><small data-kpi="cert-info">Libera ao concluir</small></article>
+          <article class="card kpi"><span>Acesso</span><strong>Ativo</strong><small class="up">Pagamento aprovado</small></article>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card continue" id="cursos">
+            <div class="continue-media">
+              <img data-current-slide src="../assets/empilhadeira/slides/slide-01.png" alt="">
+              <a class="play" href="curso-empilhadeira.html" aria-label="Continuar aula">▶</a>
+            </div>
+            <div class="continue-body">
+              <span class="pill lime" data-current-tag>Aula 1 de 9</span>
+              <h2 data-current-title>Boas-vindas: como funciona o curso</h2>
+              <div class="row"><span>Operador de Empilhadeira</span><span data-kpi="progresso-2">0%</span></div>
+              <div class="progress"><span data-progress-bar></span></div>
+              <a class="btn btn-primary btn-sm" href="curso-empilhadeira.html">Assistir agora</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="panel-head"><h2>Sua jornada</h2><span>Operador de Empilhadeira</span></div>
+            <div class="stat-row">
+              <div class="ring" data-ring><div><strong data-kpi="progresso-3">0%</strong><small>concluído</small></div></div>
+              <div class="stat-list">
+                <div><span>Aulas concluídas</span><strong data-kpi="aulas-2">0/9</strong></div>
+                <div><span>Prova final</span><strong data-kpi="nota-2">Pendente</strong></div>
+                <div><span>Documentos</span><strong data-kpi="docs">Bloqueados</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card reveal" style="margin-bottom:18px">
+          <div class="panel-head"><h2>Atalhos do curso</h2><span>Acesso rápido</span></div>
+          <div class="quick-links">
+            <a href="curso-empilhadeira.html#aula"><span>▶</span><strong>Videoaulas</strong><small>9 aulas curtas</small></a>
+            <a href="curso-empilhadeira.html#material"><span>▤</span><strong>Apostila online</strong><small>Consulta na plataforma</small></a>
+            <a href="curso-empilhadeira.html#prova"><span>✓</span><strong>Prova final</strong><small>10 questões</small></a>
+            <a href="#documentos"><span>★</span><strong>Certificado e carteirinha</strong><small>Emissão digital</small></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="documentos" class="reveal" style="margin-bottom:18px">
+        <div class="page-head" style="margin:32px 0 18px">
+          <div>
+            <p class="eyebrow gold">Documentos</p>
+            <h2 style="font-size:clamp(26px,3vw,36px)">Certificado e carteirinha</h2>
+          </div>
+        </div>
+        <div class="docs-grid">
+          <article class="card doc-card">
+            <div class="doc-preview"><div data-doc="certificado"></div></div>
+            <footer><div><strong>Certificado de conclusão</strong><p class="muted">40 horas · NR-11</p></div><button class="btn btn-gold btn-sm" type="button" data-open-doc="certificado">Emitir certificado</button></footer>
+          </article>
+          <article class="card doc-card">
+            <div class="doc-preview" style="max-width:420px"><div data-doc="carteirinha"></div></div>
+            <footer><div><strong>Carteirinha profissional</strong><p class="muted">Válida por 12 meses</p></div><button class="btn btn-gold btn-sm" type="button" data-open-doc="carteirinha">Emitir carteirinha</button></footer>
+          </article>
+        </div>
+      </section>
+
+      <div class="grid-2 even">
+        <section class="card reveal" id="pagamentos">
+          <div class="panel-head"><h2>Pagamentos</h2><span>Histórico</span></div>
+          <div class="list-rows">
+            <div>
+              <div class="grow"><span class="avatar">PIX</span><div><strong>Operador de Empilhadeira</strong><small>Pix · <span data-compra-data></span></small></div></div>
+              <div style="text-align:right"><strong>R$ 197,00</strong><br><span class="pill ok">Aprovado</span></div>
+            </div>
+            <div>
+              <div class="grow"><span class="avatar">★</span><div><strong>Certificado e carteirinha</strong><small>Incluso no curso</small></div></div>
+              <span class="pill" data-docs-pill>Ao concluir</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card reveal" id="dados">
+          <div class="panel-head"><h2>Meus dados</h2><span>Cadastro</span></div>
+          <div class="profile-photo">
+            <button class="profile-avatar" type="button" data-photo-upload aria-label="Trocar foto de perfil">
+              <img src="../assets/student-profile-demo.png" alt="Sua foto de perfil" data-aluno-foto>
+              <span class="profile-avatar-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+            </button>
+            <div class="profile-photo-body">
+              <strong>Foto de perfil</strong>
+              <p class="muted">Aparece no seu painel e na carteirinha profissional. Use uma foto de rosto, com boa luz.</p>
+              <div class="profile-photo-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-photo-camera>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar foto
+                </button>
+                <button class="btn btn-sm" type="button" data-photo-upload>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Carregar foto
+                </button>
+                <button class="btn btn-ghost btn-sm" type="button" data-photo-remove hidden>Remover</button>
+              </div>
+            </div>
+          </div>
+          <div class="list-rows">
+            <div><span class="muted">Nome</span><strong data-aluno-nome>Maria Souza</strong></div>
+            <div><span class="muted">E-mail</span><strong data-aluno-email>aluno@siesp.com</strong></div>
+            <div><span class="muted">CPF</span><strong data-aluno-cpf>000.000.000-00</strong></div>
+            <div><span class="muted">WhatsApp</span><strong data-aluno-tel>(11) 90000-0000</strong></div>
+          </div>
+        </section>
       </div>
+    </main>
+  </div>
 
-      <section class="dashboard-grid">
-        <article class="metric"><span>Curso comprado</span><strong>1</strong><small>Operador de Empilhadeira</small></article>
-        <article class="metric"><span>Progresso</span><strong>38%</strong><small>videoaulas em andamento</small></article>
-        <article class="metric"><span>Prova final</span><strong>0%</strong><small>libera apos aulas</small></article>
-        <article class="metric"><span>Pagamento</span><strong>OK</strong><small>acesso ativo</small></article>
-      </section>
+  <script src="curso-dados.js?v=40"></script>
+  <script type="module" src="../app.js?v=40"></script>
+  <script type="module">
+    import { courseStatus, store, toast, alunoFoto, TOTAL_AULAS, NOTA_MINIMA } from '../app.js?v=40';
+    import { mountDocuments } from './documentos.js?v=40';
+    import { mountProfilePhoto } from './perfil-foto.js?v=40';
 
-      <section class="portal-dashboard-grid">
-        <article class="panel profile-card" id="perfil">
-          <img src="../assets/student-profile-demo.png" alt="Foto de perfil da aluna Maria Souza">
-          <div>
-            <p class="kicker">Perfil com foto</p>
-            <h2>Maria Souza</h2>
-            <p>Aluno demo | CPF 000.000.000-00 | Acesso ativo</p>
-          </div>
-        </article>
+    function render() {
+      const st = courseStatus();
+      const s = store.read();
+      const aluno = { cpf: '000.000.000-00', telefone: '(11) 90000-0000', ...st.aluno };
+      const set = (sel, text) => document.querySelectorAll(sel).forEach((el) => (el.textContent = text));
 
-        <article class="panel data-card" id="dados">
-          <div class="panel-title">
-            <h2>Meus Dados</h2>
-            <span>Cadastro do aluno</span>
-          </div>
-          <dl class="data-list">
-            <div><dt>Nome</dt><dd>Maria Souza</dd></div>
-            <div><dt>E-mail</dt><dd>aluno@siesp.com</dd></div>
-            <div><dt>Telefone</dt><dd>(11) 90000-0000</dd></div>
-            <div><dt>Cidade</dt><dd>Sao Paulo - SP</dd></div>
-          </dl>
-        </article>
-      </section>
+      set('[data-aluno-nome]', aluno.nome);
+      set('[data-aluno-email]', aluno.email);
+      set('[data-aluno-cpf]', aluno.cpf || '—');
+      set('[data-aluno-tel]', aluno.telefone || '—');
+      set('[data-aluno-primeiro]', aluno.nome.split(' ')[0]);
+      document.querySelectorAll('[data-aluno-foto]').forEach((img) => (img.src = alunoFoto(aluno)));
+      document.querySelectorAll('[data-photo-remove]').forEach((b) => (b.hidden = !aluno.foto));
 
-      <section class="panel course-library portal-course-panel" id="cursos">
-        <div class="panel-title">
-          <h2>Seus Cursos</h2>
-          <span>Area do Aluno</span>
-        </div>
-        <article class="student-course portal-student-course">
-          <img src="../assets/course-empilhadeira-neon.png" alt="Curso Operador de Empilhadeira">
-          <div>
-            <p class="kicker">40h | Certificado + carteirinha</p>
-            <h3>Operador de Empilhadeira</h3>
-            <p>Assista as videoaulas, consulte a apostila online, faca a prova e gere seus documentos digitais ao final.</p>
-            <div class="progress-line"><span style="width:38%"></span></div>
-          </div>
-          <a class="neon-button" href="curso-empilhadeira.html">Abrir curso</a>
-        </article>
-      </section>
+      const h = new Date().getHours();
+      set('[data-greeting]', h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite');
 
-      <section class="portal-dashboard-grid">
-        <article class="panel" id="pagamentos">
-          <div class="panel-title">
-            <h2>Pagamentos</h2>
-            <span>Historico</span>
-          </div>
-          <div class="payment-row">
-            <span>Operador de Empilhadeira</span>
-            <strong>R$ 197,00</strong>
-            <em>Aprovado</em>
-          </div>
-          <div class="payment-row">
-            <span>Certificado digital</span>
-            <strong>Incluso</strong>
-            <em>Disponivel ao concluir</em>
-          </div>
-        </article>
+      set('[data-kpi="progresso"]', `${st.progress}%`);
+      set('[data-kpi="progresso-2"]', `${st.progress}%`);
+      set('[data-kpi="progresso-3"]', `${st.progress}%`);
+      set('[data-kpi="aulas"]', `${st.done} de ${TOTAL_AULAS} aulas`);
+      set('[data-kpi="aulas-2"]', `${st.done}/${TOTAL_AULAS}`);
+      set('[data-kpi="nota"]', st.score === null ? '—' : `${st.score}%`);
+      set('[data-kpi="nota-info"]', st.score === null ? `Nota mínima ${NOTA_MINIMA}%` : st.passed ? 'Aprovado' : 'Abaixo da nota mínima');
+      set('[data-kpi="nota-2"]', st.score === null ? 'Pendente' : st.passed ? `Aprovado · ${st.score}%` : `Refazer · ${st.score}%`);
+      set('[data-kpi="cert"]', st.unlocked ? 'Liberado' : 'Bloqueado');
+      set('[data-kpi="cert-info"]', st.unlocked ? 'Pronto para emitir' : 'Libera ao concluir');
+      set('[data-kpi="docs"]', st.unlocked ? 'Liberados' : 'Bloqueados');
+      set('[data-docs-pill]', st.unlocked ? 'Disponível' : 'Ao concluir');
+      document.querySelector('[data-docs-pill]').className = `pill ${st.unlocked ? 'gold' : ''}`;
 
-        <article class="panel student-actions">
-          <div class="panel-title">
-            <h2>Area do Aluno</h2>
-            <span>Atalhos</span>
-          </div>
-          <a href="curso-empilhadeira.html#aula">Videoaulas</a>
-          <a href="curso-empilhadeira.html#material">Apostila online</a>
-          <a href="curso-empilhadeira.html#prova">Prova final</a>
-          <a href="curso-empilhadeira.html#certificado">Certificado e carteirinha</a>
-        </article>
-      </section>
+      document.querySelector('[data-ring]').style.setProperty('--value', st.progress);
+      document.querySelector('[data-progress-bar]').style.width = `${st.progress}%`;
 
-      <section class="credential-zone portal-documents" id="documentos">
-        <article class="certificate-card">
-          <span>SIESP CURSOS</span>
-          <strong>Certificado de Conclusao</strong>
-          <small>Libera apos assistir as videoaulas e atingir nota minima na prova.</small>
-          <button type="button">Gerar certificado</button>
-        </article>
-        <article class="wallet-card">
-          <span>Carteirinha Digital</span>
-          <strong>Maria Souza</strong>
-          <small>Curso: Operador de Empilhadeira | Status: Em andamento</small>
-          <button type="button">Gerar carteirinha</button>
-        </article>
-      </section>
-    </section>
-  </main>
+      const compra = s.compraEm ? new Date(s.compraEm) : new Date();
+      set('[data-compra-data]', compra.toLocaleDateString('pt-BR'));
+
+      // Próxima aula: a primeira ainda não concluída.
+      const aulas = window.SIESP_AULAS || [];
+      const done = new Set(s.aulasConcluidas || []);
+      const idx = Math.max(0, aulas.findIndex((a) => !done.has(a.id)));
+      const next = aulas[idx];
+      if (next) {
+        set('[data-current-tag]', st.done === TOTAL_AULAS ? 'Todas as aulas concluídas' : `Aula ${idx + 1} de ${TOTAL_AULAS}`);
+        set('[data-current-title]', next.titulo);
+        document.querySelector('[data-current-slide]').src = next.cenas[0].slide;
+      }
+
+      set('[data-next-step]',
+        st.unlocked ? 'Parabéns! Você concluiu o curso. Seus documentos estão liberados.'
+        : st.done < TOTAL_AULAS ? `Faltam ${TOTAL_AULAS - st.done} aulas para liberar a prova final.`
+        : st.passed ? '' : 'Aulas concluídas. Agora é hora da prova final.');
+
+      mountDocuments();
+    }
+
+    render();
+    mountProfilePhoto(document.querySelector('#dados'), { changed: render });
+
+    document.querySelector('[data-reset]').addEventListener('click', () => {
+      const { aluno } = store.read();
+      try { localStorage.removeItem('siesp-demo-v1'); } catch {}
+      if (aluno) store.write({ aluno });
+      render();
+      toast('Demo reiniciada: progresso e prova zerados.');
+    });
+
+    document.querySelector('[data-notify]').addEventListener('click', () => {
+      toast(courseStatus().unlocked ? 'Seu certificado está pronto para emissão.' : 'Nenhuma notificação nova.');
+    });
+  </script>
 </body>
 </html>
